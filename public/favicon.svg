@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Darkelitus star mark</title>
+  <defs>
+    <linearGradient id="violet" x1="18" y1="16" x2="110" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A56BFF"/>
+      <stop offset=".52" stop-color="#8144EA"/>
+      <stop offset="1" stop-color="#7041D9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#violet)" d="M64 5 C72 37 83 48 123 64 C83 80 72 91 64 123 C56 91 45 80 5 64 C45 48 56 37 64 5Z"/>
+  <path fill="#08070E" opacity=".20" d="M64 31 C69 50 78 59 97 64 C78 69 69 78 64 97 C59 78 50 69 31 64 C50 59 59 50 64 31Z"/>
+</svg>
