@@ -4,9 +4,15 @@
     box-sizing: border-box;
 }
 
+/* the whole site scales from this one line */
+html {
+    font-size: clamp(87.5%, calc(50% + 0.3125vw), 125%);
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background-color: #08070E;
@@ -22,31 +28,32 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 96px;
-    padding: 0 120px;
+    height: 6rem;
+    padding: 0 7.5rem;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .logo img {
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
 }
 
-.logo h1 {
+.logo h1,
+.logo p {
     margin: 0;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 500;
 }
 
 .toggle img {
     display: block;
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
     cursor: pointer;
 }
 
@@ -62,16 +69,17 @@ body {
 
 .image {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(62%, 1000px);
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
     pointer-events: none;
 }
 
 .image img {
-    width: 100%;
     height: 100%;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
     object-position: right bottom;
     mix-blend-mode: screen;
@@ -82,37 +90,37 @@ body {
 .content {
     position: relative;
     z-index: 1;
-    padding: 0 120px;
+    padding: 0 7.5rem;
 }
 
 .card {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 8px 16px;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem;
     border-radius: 999px;
     background-color: #110C29;
     box-shadow:
-        0 0 40px rgba(112, 65, 217, 0.14),
-        0 0 12px rgba(112, 65, 217, 0.18);
+        0 0 2.5rem rgba(112, 65, 217, 0.14),
+        0 0 0.75rem rgba(112, 65, 217, 0.18);
 }
 
-.card > div:first-child {
-    width: 10px;
-    height: 10px;
+.card>div:first-child {
+    width: 0.625rem;
+    height: 0.625rem;
     border-radius: 50%;
     background-color: #7041D9;
-    box-shadow: 0 0 0 4px rgba(112, 65, 217, 0.25);
+    box-shadow: 0 0 0 0.25rem rgba(112, 65, 217, 0.25);
 }
 
 .card p {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .text h1 {
-    margin: 24px 0 0;
-    font-size: clamp(3rem, 7.5vw, 6.5rem);
+    margin: 1.5rem 0 0;
+    font-size: 6.5rem;
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -128,7 +136,7 @@ body {
 .footer {
     position: relative;
     z-index: 2;
-    padding: 0 120px;
+    padding: 0 7.5rem;
 }
 
 .line {
@@ -139,8 +147,8 @@ body {
 .text-footer {
     display: flex;
     justify-content: space-between;
-    padding: 22px 0;
-    font-size: 14px;
+    padding: 1.375rem 0;
+    font-size: 0.875rem;
     color: #D8C8FF;
 }
 
@@ -150,31 +158,31 @@ body {
     opacity: 0.7;
 }
 
-/* phones and small screens */
+/* typewriter effect */
 
-@media (max-width: 800px) {
-    .navbar {
-        height: 72px;
-        padding: 0 24px;
-    }
+.char {
+    opacity: 0;
+}
 
-    .content {
-        padding: 0 24px;
-    }
+.char.on {
+    opacity: 1;
+}
 
-    .image {
-        width: 100%;
-    }
+.char.current {
+    box-shadow: 0.06em 0 0 #A56BFF;
+    animation: blink 1s steps(1) infinite;
+}
 
-    .image img {
-        opacity: 0.4;
+@keyframes blink {
+    50% {
+        box-shadow: 0.06em 0 0 transparent;
     }
+}
 
-    .footer {
-        padding: 0 24px;
-    }
+.js .text h1 {
+    visibility: hidden;
+}
 
-    .text-footer {
-        font-size: 13px;
-    }
+.js .text h1.ready {
+    visibility: visible;
 }
