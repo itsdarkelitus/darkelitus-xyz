@@ -178,3 +178,32 @@ body {
         font-size: 13px;
     }
 }
+
+/* typewriter animation */
+
+.char {
+    opacity: 0;
+}
+
+.char.on {
+    opacity: 1;
+}
+
+.char.current {
+    box-shadow: 0.06em 0 0 #A56BFF;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        box-shadow: 0.06em 0 0 transparent;
+    }
+}
+
+.js .text h1 {
+    visibility: hidden;
+}
+
+.js .text h1.ready {
+    visibility: visible;
+}

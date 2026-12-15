@@ -12,7 +12,11 @@ import "./index.css";
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 
-		<title>Coming Soon | Darkelitus</title>
+		<title>Coming Soon</title>
+		
+		<script is:inline>
+			document.documentElement.classList.add('js');
+		</script>
 	</head>
 
 	<body>
@@ -62,5 +66,9 @@ import "./index.css";
 				</div>
 			</div>
 		</div>
+		
+		<script>
+			import "./index.js";
+		</script>
 	</body>
 </html>
