@@ -1,0 +1,28 @@
+---
+import Navbar from "../components/navbar.astro"
+import Footer from "../components/footer.astro"
+
+const { title = "darkelitus.xyz" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <title>{title}</title>
+
+        <script is:inline>
+            document.documentElement.classList.add('js');
+        </script>
+    </head>
+
+    <body>
+        <Navbar />
+        <slot />
+        <Footer />
+    </body>
+</html>
