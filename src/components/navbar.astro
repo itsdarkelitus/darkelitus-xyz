@@ -1,0 +1,96 @@
+---
+const links = [
+    { name: 'Home', href: '/' },
+    { name: 'Projects', href: '/projects' },
+    { name: 'About', href: '/about' },
+    { name: 'Contact', href: '/contact' },
+];
+
+const path = Astro.url.pathname;
+---
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="/favicon.svg" alt="Darkelitus logo" />
+        <p>Darkelitus</p>
+    </div>
+
+    <ul class="links">
+        {links.map((link) => (
+            <li>
+                <a href={link.href} class:list={{ active: path === link.href }}>
+                    {link.name}
+                </a>
+            </li>
+        ))}
+    </ul>
+
+    <div class="toggle">
+        <img src="/art/darkelitus-moon-75x75.webp" alt="Toggle theme" />
+    </div>
+</nav>
+
+<style>
+    .navbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 6.5rem;
+        padding: 0 7.5rem;
+        background-color: #08070E;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 1.125rem;
+    }
+
+    .logo img {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .logo p {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 400;
+    }
+
+    .links {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .links a {
+        font-size: 1.25rem;
+        color: #D8C8FF;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .links a:hover {
+        color: #A56BFF;
+    }
+
+    .links a.active,
+    .links a.active:hover {
+        color: #F2EFFA;
+    }
+
+    .toggle img {
+        display: block;
+        width: 2.5rem;
+        height: 2.5rem;
+        cursor: pointer;
+    }
+</style>
