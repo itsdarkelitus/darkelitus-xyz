@@ -1,6 +1,8 @@
 ---
-import Navbar from "../components/navbar.astro"
-import Footer from "../components/footer.astro"
+import Navbar from "../components/navbar.astro";
+import Footer from "../components/footer.astro";
+
+import "../styles/global.css";
 
 const { title = "darkelitus.xyz" } = Astro.props;
 ---
@@ -16,7 +18,7 @@ const { title = "darkelitus.xyz" } = Astro.props;
         <title>{title}</title>
 
         <script is:inline>
-            document.documentElement.classList.add('js');
+            document.documentElement.classList.add("js");
         </script>
     </head>
 
