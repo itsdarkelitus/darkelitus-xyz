@@ -1,0 +1,145 @@
+<div class="loader" style="position:fixed;inset:0" role="status" aria-label="Loading">
+    <div class="loader-dots" style="position:absolute;inset:0" aria-hidden="true">
+        <i style="--x:8%;--y:22%;--s:0.3rem;--d:0s;--c:#A56BFF"></i>
+        <i style="--x:17%;--y:68%;--s:0.22rem;--d:1.1s;--c:#7041D9"></i>
+        <i style="--x:24%;--y:38%;--s:0.4rem;--d:2.3s;--c:#D8C8FF"></i>
+        <i style="--x:31%;--y:82%;--s:0.28rem;--d:0.6s;--c:#A56BFF"></i>
+        <i style="--x:38%;--y:14%;--s:0.22rem;--d:1.7s;--c:#7041D9"></i>
+        <i style="--x:44%;--y:60%;--s:0.35rem;--d:3s;--c:#A56BFF"></i>
+        <i style="--x:52%;--y:88%;--s:0.25rem;--d:0.3s;--c:#D8C8FF"></i>
+        <i style="--x:58%;--y:20%;--s:0.4rem;--d:2s;--c:#7041D9"></i>
+        <i style="--x:66%;--y:72%;--s:0.22rem;--d:1.4s;--c:#A56BFF"></i>
+        <i style="--x:72%;--y:34%;--s:0.3rem;--d:2.8s;--c:#D8C8FF"></i>
+        <i style="--x:79%;--y:90%;--s:0.35rem;--d:0.9s;--c:#7041D9"></i>
+        <i style="--x:84%;--y:16%;--s:0.25rem;--d:3.4s;--c:#A56BFF"></i>
+        <i style="--x:90%;--y:52%;--s:0.4rem;--d:1.9s;--c:#A56BFF"></i>
+        <i style="--x:12%;--y:48%;--s:0.25rem;--d:3.7s;--c:#D8C8FF"></i>
+        <i style="--x:95%;--y:80%;--s:0.22rem;--d:0.2s;--c:#7041D9"></i>
+        <i style="--x:4%;--y:88%;--s:0.3rem;--d:2.6s;--c:#7041D9"></i>
+    </div>
+
+    <img class="loader-star" style="position:absolute;inset:0;margin:auto" src="/favicon.svg" alt="" />
+</div>
+
+<style is:global>
+    html.loading {
+        overflow: hidden;
+    }
+
+    .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        background-color: #08070e;
+        opacity: 1;
+        transition: opacity 0.5s ease;
+    }
+
+    html.loading .loader {
+        display: block;
+    }
+
+    .loader.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .loader-star {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 5rem;
+        height: 5rem;
+        filter: drop-shadow(0 0 1.5rem rgba(112, 65, 217, 0.6));
+        animation: loader-spin 3.6s cubic-bezier(0.45, 0.05, 0.15, 1) infinite;
+    }
+
+    @keyframes loader-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+        75%,
+        100% {
+            transform: rotate(540deg);
+        }
+    }
+
+    .loader-dots {
+        position: absolute;
+        inset: 0;
+    }
+
+    .loader-dots i {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--s);
+        height: var(--s);
+        border-radius: 50%;
+        background-color: var(--c);
+        box-shadow: 0 0 0.6rem var(--c);
+        opacity: 0;
+        animation: loader-dot 4s ease-in-out infinite;
+        animation-delay: var(--d);
+    }
+
+    @keyframes loader-dot {
+        0% {
+            opacity: 0;
+            transform: translateY(0.8rem);
+        }
+        50% {
+            opacity: 0.9;
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-1.2rem);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .loader-star {
+            animation: none;
+        }
+
+        .loader-dots i {
+            animation: none;
+            opacity: 0.5;
+        }
+    }
+</style>
+
+<script>
+    const html = document.documentElement;
+    const loader = document.querySelector(".loader");
+    const MIN_TIME = 1500;
+
+    const finish = () => {
+        html.classList.remove("loading");
+        window.dispatchEvent(new Event("loader:done"));
+    };
+
+    if (html.classList.contains("loading") && loader) {
+        const started = performance.now();
+        let closed = false;
+
+        const close = () => {
+            if (closed) return;
+            closed = true;
+            try {
+                sessionStorage.setItem("loader-seen", "1");
+            } catch {}
+            loader.classList.add("hide");
+            setTimeout(finish, 500);
+        };
+
+        const ready = () => {
+            const wait = Math.max(0, MIN_TIME - (performance.now() - started));
+            setTimeout(close, wait);
+        };
+
+        if (document.readyState === "complete") ready();
+        else window.addEventListener("load", ready, { once: true });
+    }
+</script>

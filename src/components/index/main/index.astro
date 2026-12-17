@@ -1,10 +1,162 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
-import "./index.css"
+import "./index.css";
 ---
 
 <MainLayout title="Home Page | Darkelitus">
+    <script is:inline>
+        document.documentElement.classList.add("intro");
+        setTimeout(
+            () => document.documentElement.classList.remove("intro"),
+            8000,
+        );
+        if ("scrollRestoration" in history)
+            history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+    </script>
 
-  
-  
+    <div class="section1">
+        <div class="sec1-container">
+            <div class="sec1-content">
+                <div class="sec1-card">
+                    <p>Welcome to my portfolio</p>
+                </div>
+                <div class="sec1-text">
+                    <h1>
+                        Hi, I'm <span class="sec1-highlight">Darkelitus.</span>
+                    </h1>
+                    <h3>Developer, Gamer, Unethical Streamer.</h3>
+
+                    <p>
+                        I love developing Random things — play games, and stream
+                        from time to time.
+                    </p>
+                </div>
+                <div class="sec1-buttons">
+                    <a href="/projects" class="sec1-button">
+                        Explore my Work
+                    </a>
+                    <a href="/about" class="sec1-button">
+                        Learn more
+                    </a>
+                </div>
+            </div>
+            <div class="sec1-image">
+                <img src="/art/background.png" alt="Background" />
+            </div>
+        </div>
+    </div>
+
+    <div class="section2">
+        <div class="sec2-projects">
+            <div class="sec2-header">
+                <h2>Featured Projects</h2>
+                <p>
+                    Some of my projects I've made. Check them out by clicking on
+                    one of the cards.
+                </p>
+            </div>
+
+            <div class="sec2-container">
+                <div class="sec2-card">
+                    <img src="/images/project1.webp" alt="Project #1" />
+
+                    <div class="sec2-title">
+                        <h3>Project #1</h3>
+                        <a href="/projects/project1">↗</a>
+                    </div>
+
+                    <p>
+                        A random project I decided to make without a reason why.
+                        It's just a temp text ig.
+                    </p>
+
+                    <div class="sec2-tags">
+                        <span>React</span>
+                        <span>Design</span>
+                    </div>
+                </div>
+                <div class="sec2-card">
+                    <img src="/images/project1.webp" alt="Project #1" />
+
+                    <div class="sec2-title">
+                        <h3>Project #1</h3>
+                        <a href="/projects/project1">↗</a>
+                    </div>
+
+                    <p>
+                        A random project I decided to make without a reason why.
+                        It's just a temp text ig.
+                    </p>
+
+                    <div class="sec2-tags">
+                        <span>React</span>
+                        <span>Design</span>
+                    </div>
+                </div>
+                <div class="sec2-card">
+                    <img src="/images/project1.webp" alt="Project #1" />
+
+                    <div class="sec2-title">
+                        <h3>Project #1</h3>
+                        <a href="/projects/project1">↗</a>
+                    </div>
+
+                    <p>
+                        A random project I decided to make without a reason why.
+                        It's just a temp text ig.
+                    </p>
+
+                    <div class="sec2-tags">
+                        <span>React</span>
+                        <span>Design</span>
+                    </div>
+                </div>
+                <div class="sec2-card">
+                    <img src="/images/project1.webp" alt="Project #1" />
+
+                    <div class="sec2-title">
+                        <h3>Project #1</h3>
+                        <a href="/projects/project1">↗</a>
+                    </div>
+
+                    <p>
+                        A random project I decided to make without a reason why.
+                        It's just a temp text ig.
+                    </p>
+
+                    <div class="sec2-tags">
+                        <span>React</span>
+                        <span>Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sec2-about" id="about-preview">
+            <img src="/images/avatar.webp" alt="My avatar" />
+
+            <div class="sec2-about-text">
+                <span>ABOUT ME</span>
+                <h3>Developer, Gamer, Unethical Streamer.</h3>
+                <p>
+                    I love making random projects, playing automation games from
+                    time to time and streaming from time to time.
+                </p>
+            </div>
+
+            <div class="sec2-socials">
+                <a href="YOUR_DISCORD_LINK">Discord</a>
+                <a href="YOUR_TWITCH_LINK">Twitch</a>
+                <a href="YOUR_X_LINK">X</a>
+                <a href="/about" class="sec2-about-button">
+                    More about me ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        import "./index.js";
+    </script>
 </MainLayout>
