@@ -67,11 +67,6 @@
     color: transparent;
 }
 
-.sec1-highlight::after {
-    content: ".";
-    font-size: 0.92em;
-}
-
 .sec1-text h3 {
     margin: 3.1rem 0 0;
     font-size: 2.875rem;
@@ -357,4 +352,76 @@
 .sec2-socials .sec2-about-button:hover {
     background-color: #A56BFF;
     border-color: #A56BFF;
+}
+
+html.intro {
+    overflow: hidden;
+}
+
+.intro .sec1-text h1 {
+    visibility: hidden;
+}
+
+.intro .sec1-text h1.ready {
+    visibility: visible;
+}
+
+.char {
+    visibility: hidden;
+}
+
+.char.on {
+    visibility: visible;
+}
+
+.char.current {
+    box-shadow: 0.06em 0 0 #A56BFF;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        box-shadow: 0.06em 0 0 transparent;
+    }
+}
+
+.sec1-card,
+.sec1-text h3,
+.sec1-text p,
+.sec1-buttons {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.sec1-card {
+    clip-path: inset(0 0 0 0 round 6rem);
+    transition: opacity 0.9s ease, clip-path 0.9s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.sec1-text p {
+    transition-delay: 0.15s;
+}
+
+.sec1-buttons {
+    transition-delay: 0.3s;
+}
+
+.intro .sec1-card {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 6rem);
+}
+
+.intro .sec1-text h3,
+.intro .sec1-text p,
+.intro .sec1-buttons {
+    opacity: 0;
+    transform: translateY(1rem);
+}
+
+.section2 {
+    transition: opacity 0.8s ease;
+}
+
+.intro .section2 {
+    opacity: 0;
+    visibility: hidden;
 }

@@ -4,6 +4,17 @@ import "./index.css";
 ---
 
 <MainLayout title="Home Page | Darkelitus">
+    <script is:inline>
+        document.documentElement.classList.add("intro");
+        setTimeout(
+            () => document.documentElement.classList.remove("intro"),
+            8000,
+        );
+        if ("scrollRestoration" in history)
+            history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+    </script>
+
     <div class="section1">
         <div class="sec1-container">
             <div class="sec1-content">
@@ -12,7 +23,7 @@ import "./index.css";
                 </div>
                 <div class="sec1-text">
                     <h1>
-                        Hi, I'm <span class="sec1-highlight">Darkelitus</span>
+                        Hi, I'm <span class="sec1-highlight">Darkelitus.</span>
                     </h1>
                     <h3>Developer, Gamer, Unethical Streamer.</h3>
 
@@ -31,7 +42,7 @@ import "./index.css";
                 </div>
             </div>
             <div class="sec1-image">
-                <img src="/art/background.webp" alt="Background" />
+                <img src="/art/background.png" alt="Background" />
             </div>
         </div>
     </div>
@@ -144,4 +155,8 @@ import "./index.css";
             </div>
         </div>
     </div>
+
+    <script>
+        import "./index.js";
+    </script>
 </MainLayout>
