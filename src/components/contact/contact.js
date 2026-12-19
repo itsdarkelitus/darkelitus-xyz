@@ -1,5 +1,8 @@
+import './captcha.css';
+
 const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
 const OWNER_AVATAR = '/images/pfp.webp';
+const SITE_KEY = import.meta.env?.PUBLIC_TURNSTILE_SITEKEY || '';
 const REQUEST_TIMEOUT = 4000;
 const LIVE_INTERVAL = 20000;
 
@@ -255,6 +258,100 @@ const setNote = (text, type) => {
     note.className = 'contact-note' + (type ? ' is-' + type : '');
 };
 
+const captchaError = (message) => Object.assign(new Error(message), { captcha: true });
+
+let turnstileReady = null;
+const loadTurnstile = () => {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!turnstileReady) {
+        turnstileReady = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.async = true;
+            script.onload = () => resolve(window.turnstile);
+            script.onerror = () => {
+                turnstileReady = null;
+                reject(captchaError('Could not load the captcha. Check your connection and try again.'));
+            };
+            document.head.append(script);
+        });
+    }
+    return turnstileReady;
+};
+
+const buildCaptchaModal = () => {
+    const overlay = el('div', 'captcha-overlay');
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'captcha-title');
+
+    const card = el('div', 'captcha-card');
+    const title = el('h2', 'captcha-title', 'Quick check');
+    title.id = 'captcha-title';
+    const text = el('p', 'captcha-text', 'Please confirm you are not a bot to send your message.');
+    const box = el('div', 'captcha-box');
+    const cancel = el('button', 'captcha-cancel', 'Cancel');
+    cancel.type = 'button';
+
+    card.append(title, text, box, cancel);
+    overlay.append(card);
+    document.body.append(overlay);
+    return { overlay, box, cancel };
+};
+
+const getCaptchaToken = async () => {
+    if (!SITE_KEY) return '';
+    const turnstile = await loadTurnstile();
+    const { overlay, box, cancel } = buildCaptchaModal();
+
+    return new Promise((resolve, reject) => {
+        let widgetId;
+        let finished = false;
+        let guard;
+
+        const finish = (action, value) => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(guard);
+            document.removeEventListener('keydown', onKey);
+            overlay.classList.remove('is-open');
+            html.classList.remove('captcha-open');
+            try {
+                turnstile.remove(widgetId);
+            } catch { }
+            setTimeout(() => overlay.remove(), 250);
+            action(value);
+        };
+        const fail = (message) => () => finish(reject, captchaError(message));
+        const onKey = (e) => {
+            if (e.key === 'Escape') fail('Verification cancelled.')();
+        };
+
+        guard = setTimeout(fail('Verification took too long. Please try again.'), 90000);
+        document.addEventListener('keydown', onKey);
+        cancel.addEventListener('click', fail('Verification cancelled.'));
+
+        try {
+            widgetId = turnstile.render(box, {
+                sitekey: SITE_KEY,
+                theme: 'dark',
+                appearance: 'interaction-only',
+                'before-interactive-callback': () => {
+                    overlay.classList.add('is-open');
+                    html.classList.add('captcha-open');
+                    cancel.focus();
+                },
+                callback: (token) => finish(resolve, token),
+                'error-callback': fail('The captcha failed. Please try again.'),
+                'timeout-callback': fail('The captcha timed out. Please try again.'),
+                'expired-callback': fail('The captcha expired. Please try again.'),
+            });
+        } catch {
+            fail('The captcha could not start. Please try again.')();
+        }
+    });
+};
+
 const setupForm = () => {
     form.noValidate = true;
     const button = form.querySelector('.contact-button');
@@ -285,10 +382,13 @@ const setupForm = () => {
         }
 
         button.disabled = true;
-        button.textContent = 'Sending...';
+        button.textContent = 'Verifying...';
         setNote('', '');
 
         try {
+            const token = await getCaptchaToken();
+            button.textContent = 'Sending...';
+
             const response = await api('/contact/tickets', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -298,7 +398,7 @@ const setupForm = () => {
                     message: value('message'),
                     is_public: form.elements.is_public.checked,
                     website: value('website'),
-                    turnstile_token: '',
+                    turnstile_token: token,
                 }),
             });
 
@@ -314,13 +414,18 @@ const setupForm = () => {
                 );
             } else if (response.status === 409) {
                 setNote('This message was already sent.', 'error');
+            } else if (response.status === 400) {
+                setNote('The captcha check failed. Please try again.', 'error');
             } else if (response.status === 422) {
                 setNote('Some fields are not valid. Check the lengths and try again.', 'error');
             } else {
                 setNote('Something went wrong. Please try again later.', 'error');
             }
-        } catch {
-            setNote('Could not reach the server. Please try again later.', 'error');
+        } catch (err) {
+            setNote(
+                err && err.captcha ? err.message : 'Could not reach the server. Please try again later.',
+                'error'
+            );
         } finally {
             button.disabled = false;
             button.innerHTML = buttonText;
