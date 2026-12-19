@@ -1,15 +1,113 @@
+const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+
 const track = document.querySelector('.proj-track');
 const selection = document.querySelector('.proj-selection');
 const scrollUp = document.querySelector('.content-scroll-up');
 const scrollDown = document.querySelector('.content-scroll-down');
+const introTemplate = document.querySelector('#proj-intro');
+const cardTemplate = document.querySelector('#proj-card-template');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let slides = [];
 let dots = [];
 let index = 0;
 
+const safeUrl = (value) => {
+    if (typeof value !== 'string') return null;
+    const url = value.trim();
+    if (/^https?:\/\//i.test(url)) return url;
+    if (url.startsWith('/') && !url.startsWith('//')) return url;
+    return null;
+};
+
+const fetchProjects = async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+        const res = await fetch(`${API_URL}/projects?limit=50`, { signal: controller.signal });
+        if (!res.ok) throw new Error('API answered ' + res.status);
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+    } finally {
+        clearTimeout(timer);
+    }
+};
+
+const buildSlide = (project, i) => {
+    const slide = cardTemplate.content.firstElementChild.cloneNode(true);
+    const card = slide.querySelector('.proj-card');
+    const img = slide.querySelector('.proj-image img');
+    const slug = String(project.slug || '');
+
+    slide.id = 'project-' + (i + 1);
+    if (i % 2 === 1) card.classList.add('proj-reverse');
+
+    const image = safeUrl(project.image_url);
+    if (image) {
+        img.src = image;
+        img.alt = project.title || '';
+    } else {
+        img.remove();
+    }
+
+    slide.querySelector('.proj-number').textContent = String(i + 1).padStart(2, '0');
+    slide.querySelector('.proj-title').textContent = project.title || '';
+    slide.querySelector('.proj-desc').textContent = project.description || '';
+
+    const tags = slide.querySelector('.proj-tags');
+    (project.tags || []).slice(0, 8).forEach((tag) => {
+        const span = document.createElement('span');
+        span.textContent = tag;
+        tags.appendChild(span);
+    });
+    if (!tags.children.length) tags.remove();
+
+    const main = slide.querySelector('.proj-button-main');
+    const alt = slide.querySelector('.proj-button-alt');
+    main.href = '/projects/' + encodeURIComponent(slug);
+
+    const source = safeUrl(project.source_url);
+    if (source) {
+        alt.href = source;
+        alt.target = '_blank';
+        alt.rel = 'noopener noreferrer';
+    } else {
+        alt.remove();
+    }
+
+    return slide;
+};
+
+const render = (projects, failed) => {
+    track.replaceChildren();
+
+    if (!projects.length) {
+        const slide = document.createElement('section');
+        slide.className = 'proj-slide';
+        slide.id = 'project-1';
+        const intro = introTemplate.content.cloneNode(true);
+        intro.querySelector('[data-intro-text]').textContent = failed
+            ? 'The projects could not be loaded right now. Try again later.'
+            : 'No projects yet. Check back soon.';
+        slide.appendChild(intro);
+        track.appendChild(slide);
+        return;
+    }
+
+    projects.forEach((project, i) => {
+        const slide = buildSlide(project, i);
+        if (i === 0) slide.prepend(introTemplate.content.cloneNode(true));
+        track.appendChild(slide);
+    });
+};
+
 const loadProjects = async () => {
-    // later: fetch the projects from the API and build the slides here
+    try {
+        render(await fetchProjects(), false);
+    } catch (err) {
+        console.error('Could not load projects', err);
+        render([], true);
+    }
 };
 
 const nearest = () => {
@@ -139,8 +237,6 @@ const init = () => {
     });
 };
 
-const ready = loadProjects()
-    .catch((err) => console.error('Could not load projects', err))
-    .then(init);
+const ready = loadProjects().then(init);
 
 if (window.pageLoader) window.pageLoader.wait(ready);

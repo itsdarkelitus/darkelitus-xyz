@@ -1,9 +1,9 @@
 ---
 const links = [
-    { name: 'Home', href: '/' },
-    { name: 'Projects', href: '/projects' },
-    { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
+    { name: "Home", href: "/" },
+    { name: "Projects", href: "/projects" },
+    { name: "About", href: "/about" },
+    { name: "Contact", href: "/contact" },
 ];
 
 const path = Astro.url.pathname;
@@ -39,7 +39,7 @@ const path = Astro.url.pathname;
         align-items: center;
         height: 6.5rem;
         padding: 0 7.5rem;
-        background-color: #08070E;
+        background-color: #08070e;
     }
 
     .logo {
@@ -63,7 +63,7 @@ const path = Astro.url.pathname;
         position: absolute;
         left: 50%;
         top: 50%;
-        transform: translateY(-50%);
+        transform: translate(-50%, -50%);
         display: flex;
         gap: 2rem;
         margin: 0;
@@ -73,18 +73,18 @@ const path = Astro.url.pathname;
 
     .links a {
         font-size: 1.25rem;
-        color: #D8C8FF;
+        color: #d8c8ff;
         text-decoration: none;
         transition: color 0.2s;
     }
 
     .links a:hover {
-        color: #A56BFF;
+        color: #a56bff;
     }
 
     .links a.active,
     .links a.active:hover {
-        color: #F2EFFA;
+        color: #f2effa;
     }
 
     .toggle img {
