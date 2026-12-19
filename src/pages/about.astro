@@ -1,9 +1,129 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import "../components/about/about.css";
 ---
 
 <MainLayout title="About | Darkelitus">
-    <div>
-        
+    <div class="about-page">
+        <section class="about-slide" id="about-me">
+            <div class="about-pfp">
+                <img src="/images/pfp.webp" alt="Darkelitus" />
+            </div>
+
+            <div class="about-info">
+                <div class="mini">
+                    <p>ABOUT ME</p>
+                </div>
+
+                <div class="text-content">
+                    <div class="title">
+                        <h1>
+                            Hi, I’m <span>Darkelitus</span>.
+                        </h1>
+                    </div>
+                    <p class="about-sub">
+                        Developer, gamer, unethical streamer.
+                    </p>
+                    <div class="About">
+                        <p>
+                            I’m Dark, a 21-year-old developer from the
+                            Netherlands. I take a pretty laid-back approach to
+                            coding, mostly building random things whenever
+                            inspiration strikes. Outside of web design—where I
+                            love starting projects and seeing if my motivation
+                            holds up—you can find me playing automation games
+                            like <em>Factorio</em> and
+                            <em>The Farmer Was Replaced</em>, or streaming
+                            whenever I feel like going live.
+                        </p>
+                    </div>
+                </div>
+
+                <a href="/projects" class="about-button about-button-main">
+                    View My projects <span>↗</span>
+                </a>
+
+                <div class="about-find">
+                    <p class="about-find-title">FIND ME ON</p>
+                    <div class="about-socials">
+                        <a href="#" class="about-social">
+                            <img src="/images/discord.svg" alt="" />
+                            Discord
+                        </a>
+                        <a href="#" class="about-social">
+                            <img src="/images/youtube.svg" alt="" />
+                            Youtube
+                        </a>
+                        <a href="#" class="about-social">
+                            <img src="/images/twitch.svg" alt="" />
+                            Twitch
+                        </a>
+                        <a href="#" class="about-social">
+                            <img src="/images/x.svg" alt="" />X
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-slide" id="what-i-do">
+            <div class="about-do">
+                <h2 class="about-heading">What i do</h2>
+
+                <div class="about-cards">
+                    <div class="about-card">
+                        <div class="about-icon">&lt;/&gt;</div>
+                        <h3 class="about-card-title">Development</h3>
+                        <p class="about-card-desc">
+                            Website, tools and small apps built for fun and for
+                            use.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">&lt;/&gt;</div>
+                        <h3 class="about-card-title">Development</h3>
+                        <p class="about-card-desc">
+                            Website, tools and small apps built for fun and for
+                            use.
+                        </p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">&lt;/&gt;</div>
+                        <h3 class="about-card-title">Development</h3>
+                        <p class="about-card-desc">
+                            Website, tools and small apps built for fun and for
+                            use.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="about-toolkit">
+                    <p class="about-toolkit-title">TOOLKIT</p>
+                    <div class="about-tools">
+                        <span>HTML &amp; CSS</span>
+                        <span>Javascript</span>
+                        <span>Typescript</span>
+                        <span>React</span>
+                        <span>Python</span>
+                        <span>Figma</span>
+                    </div>
+                </div>
+
+                <div class="about-contact">
+                    <div class="about-contact-text">
+                        <h2>Got any questions? ask them here.</h2>
+                        <p>
+                            always open to answer them in the contact page.
+                            check it out frequently to see if i responded.
+                        </p>
+                    </div>
+                    <a href="/contact" class="about-button about-button-main">
+                        Contact me <span>↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </div>
 </MainLayout>
