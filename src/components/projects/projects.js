@@ -1,5 +1,7 @@
 const track = document.querySelector('.proj-track');
 const selection = document.querySelector('.proj-selection');
+const scrollUp = document.querySelector('.content-scroll-up');
+const scrollDown = document.querySelector('.content-scroll-down');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let slides = [];
@@ -34,6 +36,8 @@ const markActive = () => {
         if (i === index) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
     });
+    scrollUp.classList.toggle('hide', index === 0);
+    scrollDown.classList.toggle('hide', index === slides.length - 1);
 };
 
 const canScrollInside = (direction) => {

@@ -6,7 +6,7 @@
 
 /* The whole site scales from this one line */
 html {
-    font-size: clamp(87.5%, calc(50% + 0.3125vw), 125%);
+    font-size: clamp(75%, calc(30% + 0.25vw), 100%);
 }
 
 body {
