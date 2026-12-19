@@ -3,7 +3,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 import "../components/contact/contact.css";
 ---
 
-<MainLayout title="Contact | Darkelitus">
+<MainLayout title="Contact | Darkelitus" loader="always">
     <div class="contact-page">
         <section class="contact-slide" id="contact">
             <div class="contact-left">
@@ -37,7 +37,7 @@ import "../components/contact/contact.css";
 
                 <div class="contact-stats">
                     <div class="contact-stat">
-                        <p class="contact-stat-number">12</p>
+                        <p class="contact-stat-number">0</p>
                         <p class="contact-stat-label">Questions answered</p>
                     </div>
 
@@ -48,7 +48,7 @@ import "../components/contact/contact.css";
 
                     <div class="contact-stat">
                         <p class="contact-stat-number">
-                            <span class="contact-status-dot"></span>Online
+                            <span class="contact-status-dot"></span>Offline
                         </p>
                         <p class="contact-stat-label">Status Right now</p>
                     </div>
@@ -56,29 +56,7 @@ import "../components/contact/contact.css";
 
                 <p class="contact-faq-title">Frequently asked questions</p>
 
-                <div class="contact-faq-list">
-                    <details class="contact-faq">
-                        <summary>
-                            Do you take commissions for websites?
-                            <span
-                                class="contact-faq-arrow"
-                                aria-hidden="true"
-                            ></span>
-                        </summary>
-                        <p>I could. but right now i dont have any pricing towards it so i wont accept any at the moment.</p>
-                    </details>
-
-                    <details class="contact-faq">
-                        <summary>
-                            Can you code me something?
-                            <span
-                                class="contact-faq-arrow"
-                                aria-hidden="true"
-                            ></span>
-                        </summary>
-                        <p>I can! Depends on what it is. and what you need.</p>
-                    </details>
-                </div>
+                <div class="contact-faq-list"></div>
             </div>
 
             <form class="contact-form" id="contact-form">
@@ -159,88 +137,12 @@ import "../components/contact/contact.css";
                     </div>
                 </div>
 
-                <div class="contact-tickets">
-                    <article class="contact-ticket">
-                        <span class="contact-status">Answered</span>
-
-                        <div class="contact-question">
-                            <div class="contact-avatar">A</div>
-                            <div class="contact-question-body">
-                                <p class="contact-question-head">
-                                    <span class="contact-user">Avugtr</span>
-                                    <span class="contact-time">2 days ago</span>
-                                </p>
-                                <p class="contact-question-text">
-                                    Can you make a Discord bot for my server?
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="contact-reply">
-                            <img
-                                class="contact-reply-avatar"
-                                src="/images/pfp.webp"
-                                alt="Darkelitus"
-                            />
-                            <div class="contact-reply-body">
-                                <p class="contact-reply-head">
-                                    <span class="contact-user">Darkelitus</span>
-                                    <span class="contact-badge">OWNER</span>
-                                    <span class="contact-time">2 days ago</span>
-                                </p>
-                                <p class="contact-reply-text">
-                                    Yes, I can! Send me what it should do
-                                    (commands, roles, moderation) and I’ll tell
-                                    you what’s realistic and how long it would
-                                    take.
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="contact-ticket">
-                        <span class="contact-status">Answered</span>
-
-                        <div class="contact-question">
-                            <div class="contact-avatar">A</div>
-                            <div class="contact-question-body">
-                                <p class="contact-question-head">
-                                    <span class="contact-user">Avugtr</span>
-                                    <span class="contact-time">2 days ago</span>
-                                </p>
-                                <p class="contact-question-text">
-                                    Can you make a Discord bot for my server?
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="contact-reply">
-                            <img
-                                class="contact-reply-avatar"
-                                src="/images/pfp.webp"
-                                alt="Darkelitus"
-                            />
-                            <div class="contact-reply-body">
-                                <p class="contact-reply-head">
-                                    <span class="contact-user">Darkelitus</span>
-                                    <span class="contact-badge">OWNER</span>
-                                    <span class="contact-time">2 days ago</span>
-                                </p>
-                                <p class="contact-reply-text">
-                                    Yes, I can! Send me what it should do
-                                    (commands, roles, moderation) and I’ll tell
-                                    you what’s realistic and how long it would
-                                    take.
-                                </p>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <div class="contact-tickets"></div>
             </div>
         </section>
     </div>
 
-        <script>
+    <script>
         import "../components/contact/contact.js";
     </script>
 </MainLayout>

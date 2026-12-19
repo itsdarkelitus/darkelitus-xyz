@@ -5,165 +5,7 @@ import "../components/projects/projects.css";
 
 <MainLayout title="Projects | Darkelitus" loader="always">
     <div class="proj-page">
-        <div class="proj-track">
-            <section class="proj-slide" id="project-1">
-                <div class="section">
-                    <div class="mini">
-                        <p>PROJECTS</p>
-                    </div>
-                    <div class="text-content">
-                        <div class="title">
-                            <h1>Things I've built.</h1>
-                        </div>
-                        <div class="About">
-                            <p>
-                                A collection of random projects, tools, and
-                                experiments. Scroll down and click one to find
-                                out more.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="proj-card">
-                    <div class="proj-image">
-                        <img src="/images/project1.webp" alt="Project #1" />
-                    </div>
-
-                    <div class="proj-info">
-                        <p class="proj-number">01</p>
-                        <h2 class="proj-title">Project #1</h2>
-                        <p class="proj-desc">
-                            A random project i decided to make without a reason
-                            why, swap this for a short description of what it
-                            does and why you built it.
-                        </p>
-
-                        <div class="proj-tags">
-                            <span>Web</span>
-                            <span>React</span>
-                        </div>
-
-                        <div class="proj-buttons">
-                            <a
-                                href="/projects/project1"
-                                class="proj-button proj-button-main"
-                            >
-                                Explore my work <span>↗</span>
-                            </a>
-                            <a href="#" class="proj-button proj-button-alt">
-                                Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="proj-slide" id="project-2">
-                <div class="proj-card proj-reverse">
-                    <div class="proj-image">
-                        <img src="/images/project2.webp" alt="Project #2" />
-                    </div>
-
-                    <div class="proj-info">
-                        <p class="proj-number">02</p>
-                        <h2 class="proj-title">Project #2</h2>
-                        <p class="proj-desc">
-                            A random project i decided to make without a reason
-                            why, swap this for a short description of what it
-                            does and why you built it.
-                        </p>
-
-                        <div class="proj-tags">
-                            <span>Web</span>
-                            <span>React</span>
-                        </div>
-
-                        <div class="proj-buttons">
-                            <a
-                                href="/projects/project2"
-                                class="proj-button proj-button-main"
-                            >
-                                Explore my work <span>↗</span>
-                            </a>
-                            <a href="#" class="proj-button proj-button-alt">
-                                Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="proj-slide" id="project-3">
-                <div class="proj-card">
-                    <div class="proj-image">
-                        <img src="/images/project3.webp" alt="Project #3" />
-                    </div>
-
-                    <div class="proj-info">
-                        <p class="proj-number">03</p>
-                        <h2 class="proj-title">Project #3</h2>
-                        <p class="proj-desc">
-                            A random project i decided to make without a reason
-                            why, swap this for a short description of what it
-                            does and why you built it.
-                        </p>
-
-                        <div class="proj-tags">
-                            <span>Web</span>
-                            <span>React</span>
-                        </div>
-
-                        <div class="proj-buttons">
-                            <a
-                                href="/projects/project3"
-                                class="proj-button proj-button-main"
-                            >
-                                Explore my work <span>↗</span>
-                            </a>
-                            <a href="#" class="proj-button proj-button-alt">
-                                Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="proj-slide" id="project-4">
-                <div class="proj-card proj-reverse">
-                    <div class="proj-image">
-                        <img src="/images/project4.webp" alt="Project #4" />
-                    </div>
-
-                    <div class="proj-info">
-                        <p class="proj-number">04</p>
-                        <h2 class="proj-title">Project #4</h2>
-                        <p class="proj-desc">
-                            A random project i decided to make without a reason
-                            why, swap this for a short description of what it
-                            does and why you built it.
-                        </p>
-
-                        <div class="proj-tags">
-                            <span>Web</span>
-                            <span>React</span>
-                        </div>
-
-                        <div class="proj-buttons">
-                            <a
-                                href="/projects/project4"
-                                class="proj-button proj-button-main"
-                            >
-                                Explore my work <span>↗</span>
-                            </a>
-                            <a href="#" class="proj-button proj-button-alt">
-                                Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
+        <div class="proj-track"></div>
 
         <nav class="proj-selection" aria-label="Projects"></nav>
 
@@ -181,6 +23,53 @@ import "../components/projects/projects.css";
             </div>
         </div>
     </div>
+
+    <template id="proj-intro">
+        <div class="section">
+            <div class="mini">
+                <p>PROJECTS</p>
+            </div>
+            <div class="text-content">
+                <div class="title">
+                    <h1>Things I've built.</h1>
+                </div>
+                <div class="About">
+                    <p data-intro-text>
+                        A collection of random projects, tools, and
+                        experiments. Scroll down and click one to find
+                        out more.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="proj-card-template">
+        <section class="proj-slide">
+            <div class="proj-card">
+                <div class="proj-image">
+                    <img src="" alt="" />
+                </div>
+
+                <div class="proj-info">
+                    <p class="proj-number"></p>
+                    <h2 class="proj-title"></h2>
+                    <p class="proj-desc"></p>
+
+                    <div class="proj-tags"></div>
+
+                    <div class="proj-buttons">
+                        <a href="#" class="proj-button proj-button-main">
+                            Explore my work <span>↗</span>
+                        </a>
+                        <a href="#" class="proj-button proj-button-alt">
+                            Source
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
 
     <script>
         import "../components/projects/projects.js";

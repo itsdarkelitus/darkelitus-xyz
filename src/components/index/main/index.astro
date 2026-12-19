@@ -51,86 +51,13 @@ import "./index.css";
         <div class="sec2-projects">
             <div class="sec2-header">
                 <h2>Featured Projects</h2>
-                <p>
+                <p data-featured-text>
                     Some of my projects I've made. Check them out by clicking on
                     one of the cards.
                 </p>
             </div>
 
-            <div class="sec2-container">
-                <div class="sec2-card">
-                    <img src="/images/project1.webp" alt="Project #1" />
-
-                    <div class="sec2-title">
-                        <h3>Project #1</h3>
-                        <a href="/projects/project1">↗</a>
-                    </div>
-
-                    <p>
-                        A random project I decided to make without a reason why.
-                        It's just a temp text ig.
-                    </p>
-
-                    <div class="sec2-tags">
-                        <span>React</span>
-                        <span>Design</span>
-                    </div>
-                </div>
-                <div class="sec2-card">
-                    <img src="/images/project1.webp" alt="Project #1" />
-
-                    <div class="sec2-title">
-                        <h3>Project #1</h3>
-                        <a href="/projects/project1">↗</a>
-                    </div>
-
-                    <p>
-                        A random project I decided to make without a reason why.
-                        It's just a temp text ig.
-                    </p>
-
-                    <div class="sec2-tags">
-                        <span>React</span>
-                        <span>Design</span>
-                    </div>
-                </div>
-                <div class="sec2-card">
-                    <img src="/images/project1.webp" alt="Project #1" />
-
-                    <div class="sec2-title">
-                        <h3>Project #1</h3>
-                        <a href="/projects/project1">↗</a>
-                    </div>
-
-                    <p>
-                        A random project I decided to make without a reason why.
-                        It's just a temp text ig.
-                    </p>
-
-                    <div class="sec2-tags">
-                        <span>React</span>
-                        <span>Design</span>
-                    </div>
-                </div>
-                <div class="sec2-card">
-                    <img src="/images/project1.webp" alt="Project #1" />
-
-                    <div class="sec2-title">
-                        <h3>Project #1</h3>
-                        <a href="/projects/project1">↗</a>
-                    </div>
-
-                    <p>
-                        A random project I decided to make without a reason why.
-                        It's just a temp text ig.
-                    </p>
-
-                    <div class="sec2-tags">
-                        <span>React</span>
-                        <span>Design</span>
-                    </div>
-                </div>
-            </div>
+            <div class="sec2-container"></div>
         </div>
 
         <div class="sec2-about" id="about-preview">
@@ -155,6 +82,21 @@ import "./index.css";
             </div>
         </div>
     </div>
+
+    <template id="sec2-card-template">
+        <div class="sec2-card">
+            <img src="" alt="" />
+
+            <div class="sec2-title">
+                <h3></h3>
+                <a href="#">↗</a>
+            </div>
+
+            <p></p>
+
+            <div class="sec2-tags"></div>
+        </div>
+    </template>
 
     <script>
         import "./index.js";

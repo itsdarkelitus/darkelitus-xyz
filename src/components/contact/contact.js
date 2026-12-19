@@ -1,6 +1,7 @@
 const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
 const OWNER_AVATAR = '/images/pfp.webp';
 const REQUEST_TIMEOUT = 4000;
+const LIVE_INTERVAL = 20000;
 
 const html = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,6 +10,7 @@ const form = document.querySelector('#contact-form');
 const searchInput = document.querySelector('.contact-search input');
 const stats = [...document.querySelectorAll('.contact-stat')];
 const faqList = document.querySelector('.contact-faq-list');
+const faqTitle = document.querySelector('.contact-faq-title');
 const tickets = document.querySelector('.contact-tickets');
 
 const STATUS_TEXT = { online: 'Online', idle: 'Idle', dnd: 'Do not disturb', offline: 'Offline' };
@@ -19,6 +21,8 @@ let page = 1;
 let hasMore = false;
 let query = '';
 let moreButton = null;
+let shownAnswered = null;
+let shownStatus = null;
 
 const el = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -135,10 +139,18 @@ const loadMore = async () => {
 
 const renderStats = (data) => {
     const numbers = stats.map((s) => s.querySelector('.contact-stat-number'));
-    numbers[0].textContent = data.answered;
 
-    const dot = el('span', 'contact-status-dot is-' + data.status);
-    numbers[2].replaceChildren(dot, STATUS_TEXT[data.status] || 'Offline');
+    if (data.answered !== shownAnswered) {
+        shownAnswered = data.answered;
+        numbers[0].textContent = data.answered;
+    }
+
+    const status = data.status === 'online' ? 'online' : 'offline';
+    if (status !== shownStatus) {
+        shownStatus = status;
+        const dot = el('span', 'contact-status-dot' + (status === 'online' ? ' is-online' : ''));
+        numbers[2].replaceChildren(dot, STATUS_TEXT[status]);
+    }
 };
 
 const buildFaq = (item) => {
@@ -150,28 +162,33 @@ const buildFaq = (item) => {
     return details;
 };
 
-const loadData = async () => {
-    const [statsRes, faqRes] = await Promise.all([api('/contact/stats'), api('/contact/faq')]);
-    page = 1;
-    query = '';
-    await loadFeed(true);
-
-    if (statsRes.ok) renderStats(await statsRes.json());
-    if (faqRes.ok) {
-        const items = await faqRes.json();
-        if (items.length) faqList.replaceChildren(...items.map(buildFaq));
-    }
-    apiOk = true;
+const showFaq = (show) => {
+    const display = show ? '' : 'none';
+    faqTitle.style.display = display;
+    faqList.style.display = display;
 };
 
-const filterLocal = (term) => {
-    const text = term.toLowerCase();
-    document.querySelectorAll('.contact-ticket').forEach((card) => {
-        card.hidden = text !== '' && !card.textContent.toLowerCase().includes(text);
-    });
-    document.querySelectorAll('.contact-faq').forEach((item) => {
-        item.hidden = text !== '' && !item.textContent.toLowerCase().includes(text);
-    });
+const loadStats = async () => {
+    const response = await api('/contact/stats');
+    if (response.ok) renderStats(await response.json());
+};
+
+const loadFaq = async () => {
+    const response = await api('/contact/faq');
+    if (!response.ok) throw new Error('faq ' + response.status);
+    const items = await response.json();
+    faqList.replaceChildren(...items.map(buildFaq));
+    showFaq(items.length > 0);
+};
+
+const loadData = async () => {
+    page = 1;
+    query = '';
+    const [feed, , faq] = await Promise.allSettled([loadFeed(true), loadStats(), loadFaq()]);
+
+    apiOk = feed.status === 'fulfilled';
+    if (!apiOk) showEmpty('The questions could not be loaded right now. Try again later.');
+    if (faq.status === 'rejected') showFaq(false);
 };
 
 const setupSearch = () => {
@@ -183,7 +200,7 @@ const setupSearch = () => {
             document.querySelectorAll('.contact-faq').forEach((item) => {
                 item.hidden = term !== '' && !item.textContent.toLowerCase().includes(term.toLowerCase());
             });
-            if (!apiOk) return filterLocal(term);
+            if (!apiOk) return;
             query = term;
             page = 1;
             try {
@@ -399,7 +416,28 @@ const setupScroll = () => {
     });
 };
 
+const setupLive = () => {
+    let timer;
+    const refresh = () => loadStats().catch(() => { });
+    const start = () => {
+        clearInterval(timer);
+        timer = setInterval(refresh, LIVE_INTERVAL);
+    };
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            clearInterval(timer);
+        } else {
+            refresh();
+            start();
+        }
+    });
+
+    if (!document.hidden) start();
+};
+
 const ready = loadData().catch(() => { });
+ready.then(setupLive);
 if (window.pageLoader) window.pageLoader.wait(ready);
 
 setupSearch();
