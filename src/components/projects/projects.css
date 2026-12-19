@@ -1,0 +1,245 @@
+body:has(.proj-page) {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.proj-page {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+.proj-track {
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+}
+
+.proj-track::-webkit-scrollbar {
+    display: none;
+}
+
+.proj-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    padding: 0 9rem 2.5rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.section {
+    width: min(100%, 124.9rem);
+    margin: 0 auto 3.2rem;
+    padding-left: 0.2rem;
+}
+
+.mini p {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: #A56BFF;
+}
+
+.title h1 {
+    margin: 1.25rem 0 0;
+    font-size: 4.6875rem;
+    font-weight: 400;
+    line-height: 1.21;
+    color: #F2EFFA;
+}
+
+.About p {
+    margin: 1.25rem 0 0;
+    max-width: 50.1rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    color: #D8C8FF;
+}
+
+.proj-selection {
+    position: absolute;
+    top: 50%;
+    right: 6.4rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transform: translateY(-50%);
+}
+
+.proj-dot {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 1.25rem;
+    background-color: #1F1244;
+    transition: height 0.35s ease, background-color 0.35s ease;
+}
+
+.proj-dot:hover {
+    background-color: #352162;
+}
+
+.proj-dot-active,
+.proj-dot-active:hover {
+    height: 3.75rem;
+    background-color: #7041D9;
+}
+
+.content-scroll {
+    position: absolute;
+    right: 0;
+    bottom: 0.7rem;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.scroll-text {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: #D8C8FF;
+}
+
+.scroll-text p {
+    margin: 0;
+}
+
+.scroll-arrow::before {
+    content: "↓";
+}
+
+.proj-card {
+    display: flex;
+    gap: 11.2rem;
+    width: min(100%, 124.9rem);
+    min-height: 42.3rem;
+    margin: 0 auto;
+    padding: 1.7rem 2.7rem 3.25rem;
+    border: 2px solid #352162;
+    border-radius: 3.125rem;
+    background-color: #110C29;
+    box-shadow: 0 10px 32px rgba(112, 65, 217, 0.18);
+}
+
+.proj-reverse {
+    flex-direction: row-reverse;
+}
+
+.proj-image {
+    flex: 0 0 55.4%;
+    border-radius: 3.125rem;
+    overflow: hidden;
+    background:
+        linear-gradient(to bottom, #1F1244 34%, rgba(242, 239, 250, 0) 171%),
+        #F2EFFA;
+}
+
+.proj-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.proj-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-bottom: 1.6rem;
+}
+
+.proj-number {
+    margin: -0.5rem 0 0;
+    font-size: 6rem;
+    font-weight: 400;
+    line-height: 1.21;
+    color: #1F1244;
+}
+
+.proj-title {
+    margin: 2.5rem 0 0;
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.proj-desc {
+    margin: 0.55rem 0 0;
+    max-width: 32.6rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.proj-tags {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.proj-tags span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5rem;
+    height: 2.06rem;
+    padding: 0 1.4rem;
+    border-radius: 1.375rem;
+    background-color: #1F1244;
+    color: #D8C8FF;
+    font-size: 0.75rem;
+}
+
+.proj-buttons {
+    display: flex;
+    gap: 2.2rem;
+    margin-top: auto;
+}
+
+.proj-button {
+    display: inline-flex;
+    align-items: center;
+    height: 3.44rem;
+    border-radius: 4.7rem;
+    color: #F2EFFA;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.proj-button-main {
+    justify-content: space-between;
+    min-width: 15.45rem;
+    padding: 0 1.1rem 0 1.5rem;
+    background-color: #7041D9;
+    box-shadow: 0 5px 20px rgba(112, 65, 217, 0.2);
+}
+
+.proj-button-main span {
+    font-size: 1.65rem;
+}
+
+.proj-button-main:hover {
+    background-color: #A56BFF;
+}
+
+.proj-button-alt {
+    justify-content: center;
+    min-width: 10.5rem;
+    border: 1px solid #7041D9;
+    background-color: #110C29;
+}
+
+.proj-button-alt:hover {
+    border-color: #A56BFF;
+}
