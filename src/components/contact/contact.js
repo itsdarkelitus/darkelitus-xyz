@@ -1,0 +1,418 @@
+const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+const OWNER_AVATAR = '/images/pfp.webp';
+const REQUEST_TIMEOUT = 4000;
+
+const html = document.documentElement;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const form = document.querySelector('#contact-form');
+const searchInput = document.querySelector('.contact-search input');
+const stats = [...document.querySelectorAll('.contact-stat')];
+const faqList = document.querySelector('.contact-faq-list');
+const tickets = document.querySelector('.contact-tickets');
+
+const STATUS_TEXT = { online: 'Online', idle: 'Idle', dnd: 'Do not disturb', offline: 'Offline' };
+const TICKET_TEXT = { new: 'New', open: 'In progress', answered: 'Answered', closed: 'Closed' };
+
+let apiOk = false;
+let page = 1;
+let hasMore = false;
+let query = '';
+let moreButton = null;
+
+const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+};
+
+const api = async (path, options = {}) => {
+    const response = await fetch(API_URL + path, {
+        ...options,
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT),
+    });
+    return response;
+};
+
+const timeAgo = (iso) => {
+    const seconds = Math.round((new Date(iso).getTime() - Date.now()) / 1000);
+    const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+    const units = [
+        ['year', 31536000],
+        ['month', 2592000],
+        ['day', 86400],
+        ['hour', 3600],
+        ['minute', 60],
+    ];
+    for (const [unit, size] of units) {
+        if (Math.abs(seconds) >= size) return rtf.format(Math.round(seconds / size), unit);
+    }
+    return 'just now';
+};
+
+const buildReply = (reply, ticketName) => {
+    const owner = reply.author === 'owner';
+    const box = el('div', 'contact-reply');
+
+    if (owner) {
+        const avatar = el('img', 'contact-reply-avatar');
+        avatar.src = OWNER_AVATAR;
+        avatar.alt = 'Darkelitus';
+        box.append(avatar);
+    } else {
+        box.append(el('div', 'contact-avatar', (ticketName[0] || '?').toUpperCase()));
+    }
+
+    const body = el('div', 'contact-reply-body');
+    const head = el('p', 'contact-reply-head');
+    head.append(el('span', 'contact-user', owner ? 'Darkelitus' : ticketName));
+    if (owner) head.append(el('span', 'contact-badge', 'OWNER'));
+    head.append(el('span', 'contact-time', timeAgo(reply.created_at)));
+    body.append(head, el('p', 'contact-reply-text', reply.body));
+    box.append(body);
+    return box;
+};
+
+const buildTicket = (item) => {
+    const card = el('article', 'contact-ticket contact-fresh');
+    card.append(el('span', 'contact-status', TICKET_TEXT[item.status] || item.status));
+
+    const question = el('div', 'contact-question');
+    question.append(el('div', 'contact-avatar', (item.name[0] || '?').toUpperCase()));
+
+    const body = el('div', 'contact-question-body');
+    const head = el('p', 'contact-question-head');
+    head.append(el('span', 'contact-user', item.name), el('span', 'contact-time', timeAgo(item.created_at)));
+    body.append(head, el('p', 'contact-question-text', item.message));
+    question.append(body);
+    card.append(question);
+
+    item.replies.forEach((reply) => card.append(buildReply(reply, item.name)));
+    return card;
+};
+
+const showEmpty = (text) => {
+    tickets.replaceChildren(el('p', 'contact-empty', text));
+};
+
+const updateMore = () => {
+    if (moreButton) moreButton.remove();
+    moreButton = null;
+    if (!hasMore) return;
+    moreButton = el('button', 'contact-more', 'Load more');
+    moreButton.type = 'button';
+    moreButton.addEventListener('click', loadMore);
+    tickets.append(moreButton);
+};
+
+const loadFeed = async (reset) => {
+    const params = new URLSearchParams({ page: String(page) });
+    if (query) params.set('q', query);
+    const response = await api('/contact/feed?' + params);
+    if (!response.ok) throw new Error('feed ' + response.status);
+    const data = await response.json();
+
+    if (reset) tickets.replaceChildren();
+    if (moreButton) moreButton.remove();
+    data.items.forEach((item) => tickets.append(buildTicket(item)));
+    hasMore = data.has_more;
+
+    if (!tickets.children.length) showEmpty(query ? 'No questions found.' : 'No questions yet. Be the first!');
+    updateMore();
+};
+
+const loadMore = async () => {
+    moreButton.disabled = true;
+    page += 1;
+    try {
+        await loadFeed(false);
+    } catch {
+        page -= 1;
+        moreButton.disabled = false;
+    }
+};
+
+const renderStats = (data) => {
+    const numbers = stats.map((s) => s.querySelector('.contact-stat-number'));
+    numbers[0].textContent = data.answered;
+
+    const dot = el('span', 'contact-status-dot is-' + data.status);
+    numbers[2].replaceChildren(dot, STATUS_TEXT[data.status] || 'Offline');
+};
+
+const buildFaq = (item) => {
+    const details = el('details', 'contact-faq');
+    const summary = el('summary');
+    summary.append(item.question, el('span', 'contact-faq-arrow'));
+    summary.lastChild.setAttribute('aria-hidden', 'true');
+    details.append(summary, el('p', null, item.answer));
+    return details;
+};
+
+const loadData = async () => {
+    const [statsRes, faqRes] = await Promise.all([api('/contact/stats'), api('/contact/faq')]);
+    page = 1;
+    query = '';
+    await loadFeed(true);
+
+    if (statsRes.ok) renderStats(await statsRes.json());
+    if (faqRes.ok) {
+        const items = await faqRes.json();
+        if (items.length) faqList.replaceChildren(...items.map(buildFaq));
+    }
+    apiOk = true;
+};
+
+const filterLocal = (term) => {
+    const text = term.toLowerCase();
+    document.querySelectorAll('.contact-ticket').forEach((card) => {
+        card.hidden = text !== '' && !card.textContent.toLowerCase().includes(text);
+    });
+    document.querySelectorAll('.contact-faq').forEach((item) => {
+        item.hidden = text !== '' && !item.textContent.toLowerCase().includes(text);
+    });
+};
+
+const setupSearch = () => {
+    let timer;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+            const term = searchInput.value.trim();
+            document.querySelectorAll('.contact-faq').forEach((item) => {
+                item.hidden = term !== '' && !item.textContent.toLowerCase().includes(term.toLowerCase());
+            });
+            if (!apiOk) return filterLocal(term);
+            query = term;
+            page = 1;
+            try {
+                await loadFeed(true);
+            } catch { }
+        }, 350);
+    });
+};
+
+const setupFaq = () => {
+    faqList.addEventListener('click', (e) => {
+        const summary = e.target.closest('summary');
+        if (!summary || reduceMotion) return;
+        e.preventDefault();
+
+        const item = summary.parentElement;
+        if (item._animation) item._animation.cancel();
+
+        const closed = summary.offsetHeight;
+        if (item.open) {
+            const from = item.offsetHeight;
+            item._animation = item.animate(
+                { height: [from + 'px', closed + 'px'] },
+                { duration: 280, easing: 'ease' }
+            );
+            item._animation.onfinish = () => {
+                item.open = false;
+                item._animation = null;
+            };
+        } else {
+            item.open = true;
+            const to = item.offsetHeight;
+            item._animation = item.animate(
+                { height: [closed + 'px', to + 'px'] },
+                { duration: 280, easing: 'ease' }
+            );
+            item._animation.onfinish = () => {
+                item._animation = null;
+            };
+        }
+    });
+};
+
+const setNote = (text, type) => {
+    let note = form.querySelector('.contact-note');
+    if (!note) {
+        note = el('p', 'contact-note');
+        note.setAttribute('role', 'status');
+        form.querySelector('.contact-button').before(note);
+    }
+    note.textContent = text;
+    note.className = 'contact-note' + (type ? ' is-' + type : '');
+};
+
+const setupForm = () => {
+    form.noValidate = true;
+    const button = form.querySelector('.contact-button');
+    const buttonText = button.innerHTML;
+
+    const limits = {
+        name: [1, 60, 'Please enter your name.'],
+        subject: [3, 100, 'The subject needs at least 3 characters.'],
+        message: [10, 2000, 'The message needs at least 10 characters.'],
+    };
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const value = (key) => String(data.get(key) || '').trim();
+
+        let firstError = null;
+        for (const [key, [min, max, text]] of Object.entries(limits)) {
+            const field = form.elements[key].closest('.contact-field');
+            const bad = value(key).length < min || value(key).length > max;
+            field.classList.toggle('is-error', bad);
+            if (bad && !firstError) firstError = [key, text];
+        }
+        if (firstError) {
+            setNote(firstError[1], 'error');
+            form.elements[firstError[0]].focus();
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Sending...';
+        setNote('', '');
+
+        try {
+            const response = await api('/contact/tickets', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: value('name'),
+                    subject: value('subject'),
+                    message: value('message'),
+                    is_public: form.elements.is_public.checked,
+                    website: value('website'),
+                    turnstile_token: '',
+                }),
+            });
+
+            if (response.status === 201) {
+                form.reset();
+                setNote('Sent! I will answer on Discord and the reply shows up here once it is approved.', 'ok');
+            } else if (response.status === 429) {
+                const wait = Number(response.headers.get('Retry-After'));
+                const minutes = wait ? Math.ceil(wait / 60) : 0;
+                setNote(
+                    minutes ? `Too many messages. Try again in about ${minutes} min.` : 'Too many messages. Try again later.',
+                    'error'
+                );
+            } else if (response.status === 409) {
+                setNote('This message was already sent.', 'error');
+            } else if (response.status === 422) {
+                setNote('Some fields are not valid. Check the lengths and try again.', 'error');
+            } else {
+                setNote('Something went wrong. Please try again later.', 'error');
+            }
+        } catch {
+            setNote('Could not reach the server. Please try again later.', 'error');
+        } finally {
+            button.disabled = false;
+            button.innerHTML = buttonText;
+        }
+    });
+
+    form.addEventListener('input', (e) => {
+        const field = e.target.closest('.contact-field');
+        if (field) field.classList.remove('is-error');
+    });
+};
+
+const loaderFinished = () =>
+    new Promise((resolve) => {
+        if (!html.classList.contains('loading')) return resolve();
+        window.addEventListener('loader:done', resolve, { once: true });
+        const check = setInterval(() => {
+            if (!html.classList.contains('loading')) {
+                clearInterval(check);
+                resolve();
+            }
+        }, 100);
+    });
+
+const reveal = (node, delay, from) => {
+    node.classList.add('reveal');
+    void node.offsetWidth;
+    node.classList.add('armed');
+    node.style.setProperty('--delay', delay + 's');
+    if (from) {
+        node.style.setProperty('--rx', from[0]);
+        node.style.setProperty('--ry', from[1]);
+    }
+    node.addEventListener('transitionend', function done(e) {
+        if (e.propertyName !== 'opacity') return;
+        node.removeEventListener('transitionend', done);
+        node.classList.remove('reveal', 'armed', 'in');
+        node.style.removeProperty('--delay');
+        node.style.removeProperty('--rx');
+        node.style.removeProperty('--ry');
+    });
+};
+
+const countUp = (node) => {
+    const target = Number(node.textContent);
+    if (!Number.isFinite(target) || target < 1) return;
+    const started = performance.now();
+    const step = (now) => {
+        const t = Math.min(1, (now - started) / 900);
+        node.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+    };
+    node.textContent = 0;
+    requestAnimationFrame(step);
+};
+
+const setupHero = () => {
+    const items = [
+        ...document.querySelectorAll(
+            '.contact-left .mini, .contact-left .title, .contact-left .About, .contact-search, .contact-stat, .contact-faq-title, .contact-faq'
+        ),
+    ];
+    items.forEach((node, i) => reveal(node, i * 0.08));
+    reveal(form, 0.2, ['3rem', '0']);
+
+    return () => {
+        [...items, form].forEach((node) => node.classList.add('in'));
+        const firstNumber = stats[0] && stats[0].querySelector('.contact-stat-number');
+        if (firstNumber) setTimeout(() => countUp(firstNumber), 500);
+    };
+};
+
+const setupScroll = () => {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
+            });
+        },
+        { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.contact-feed .mini, .contact-feed .title, .contact-feed .About').forEach((node, i) => {
+        reveal(node, i * 0.1);
+        observer.observe(node);
+    });
+    document.querySelectorAll('.contact-ticket').forEach((node, i) => {
+        node.classList.remove('contact-fresh');
+        reveal(node, i * 0.1);
+        observer.observe(node);
+    });
+};
+
+const ready = loadData().catch(() => { });
+if (window.pageLoader) window.pageLoader.wait(ready);
+
+setupSearch();
+setupFaq();
+setupForm();
+
+const init = async () => {
+    await ready;
+    if (reduceMotion) return;
+    const startHero = setupHero();
+    setupScroll();
+    await loaderFinished();
+    startHero();
+};
+
+init();
