@@ -1,0 +1,70 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import "./projects.css";
+---
+
+<MainLayout title="About | Darkelitus">
+    <div class="section">
+        <div class="mini">
+            <p>PROJECTS</p>
+        </div>
+        <div class="text-content">
+            <div class="title">
+                <h1>Things i've built.</h1>
+            </div>
+            <div class="About">
+                <p>
+                    A collection of random projects, tools, and experiments.
+                    Scroll down and click one to find out more.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="=proj-section">
+        <div class="proj-card">
+            <div class="proj-image">
+                <img src="/images/project1.webp" alt="Project #1" />
+            </div>
+
+            <div class="proj-info">
+                <p class="proj-number">01</p>
+                <h2 class="proj-title">Project #1</h2>
+                <p class="proj-desc">
+                    A random project i decided to make without a reason why,
+                    swap this for a short description of what it does and why
+                    you built it.
+                </p>
+
+                <div class="proj-tags">
+                    <span>Web</span>
+                    <span>React</span>
+                </div>
+
+                <div class="proj-buttons">
+                    <a
+                        href="/projects/project1"
+                        class="proj-button proj-button-main"
+                    >
+                        Explore my work <span>↗</span>
+                    </a>
+                    <a href="#" class="proj-button proj-button-alt">
+                        Source
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="proj-selection">
+            <a href="#project-1" class="proj-dot"></a>
+            <a href="#project-2" class="proj-dot"></a>
+            <a href="#project-3" class="proj-dot"></a>
+        </div>
+    </div>
+
+    <div class="content-scroll">
+        <div class="scroll-text">
+            <p>Scroll</p>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+</MainLayout>
