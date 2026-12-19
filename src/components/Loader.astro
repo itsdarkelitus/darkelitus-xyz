@@ -1,5 +1,14 @@
-<div class="loader" style="position:fixed;inset:0" role="status" aria-label="Loading">
-    <div class="loader-dots" style="position:absolute;inset:0" aria-hidden="true">
+<div
+    class="loader"
+    style="position:fixed;inset:0"
+    role="status"
+    aria-label="Loading"
+>
+    <div
+        class="loader-dots"
+        style="position:absolute;inset:0"
+        aria-hidden="true"
+    >
         <i style="--x:8%;--y:22%;--s:0.3rem;--d:0s;--c:#A56BFF"></i>
         <i style="--x:17%;--y:68%;--s:0.22rem;--d:1.1s;--c:#7041D9"></i>
         <i style="--x:24%;--y:38%;--s:0.4rem;--d:2.3s;--c:#D8C8FF"></i>
@@ -18,7 +27,12 @@
         <i style="--x:4%;--y:88%;--s:0.3rem;--d:2.6s;--c:#7041D9"></i>
     </div>
 
-    <img class="loader-star" style="position:absolute;inset:0;margin:auto" src="/favicon.svg" alt="" />
+    <img
+        class="loader-star"
+        style="position:absolute;inset:0;margin:auto"
+        src="/favicon.svg"
+        alt=""
+    />
 </div>
 
 <style is:global>
@@ -113,11 +127,26 @@
 <script>
     const html = document.documentElement;
     const loader = document.querySelector(".loader");
-    const MIN_TIME = 1500;
+    const pageLoader = (window as any).pageLoader;
+
+    let seen = false;
+    try {
+        seen = !!sessionStorage.getItem("loader-seen");
+    } catch {}
+    const MIN_TIME = seen ? 500 : 1500;
 
     const finish = () => {
         html.classList.remove("loading");
         window.dispatchEvent(new Event("loader:done"));
+    };
+
+    const waitForTasks = async () => {
+        const tasks = pageLoader ? pageLoader.tasks : [];
+        let count;
+        do {
+            count = tasks.length;
+            await Promise.allSettled(tasks);
+        } while (tasks.length !== count);
     };
 
     if (html.classList.contains("loading") && loader) {
@@ -134,7 +163,8 @@
             setTimeout(finish, 500);
         };
 
-        const ready = () => {
+        const ready = async () => {
+            await waitForTasks();
             const wait = Math.max(0, MIN_TIME - (performance.now() - started));
             setTimeout(close, wait);
         };
