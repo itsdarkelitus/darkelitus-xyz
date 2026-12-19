@@ -1,0 +1,184 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import "../components/contact/contact.css";
+---
+
+<MainLayout title="Contact | Darkelitus">
+    <div class="contact-page">
+        <section class="contact-slide" id="contact">
+            <div class="contact-left">
+                <div class="mini">
+                    <p>CONTACT</p>
+                </div>
+
+                <div class="text-content">
+                    <div class="title">
+                        <h1>Let’s <span>talk.</span></h1>
+                    </div>
+                    <div class="About">
+                        <p>
+                            Ask me questions about myself or anything you’d feel like. Your
+                            messages goes straight to me on Discord, and my reply shows up here.
+                        </p>
+                    </div>
+                </div>
+
+                <label class="contact-search">
+                    <span class="contact-search-icon" aria-hidden="true"></span>
+                    <input type="search" placeholder="Search questions..." aria-label="Search questions" />
+                </label>
+
+                <div class="contact-stats">
+                    <div class="contact-stat">
+                        <p class="contact-stat-number">12</p>
+                        <p class="contact-stat-label">Questions answered</p>
+                    </div>
+
+                    <div class="contact-stat">
+                        <p class="contact-stat-number">1-2 days</p>
+                        <p class="contact-stat-label">Usual Reply time</p>
+                    </div>
+
+                    <div class="contact-stat">
+                        <p class="contact-stat-number">
+                            <span class="contact-status-dot"></span>Online
+                        </p>
+                        <p class="contact-stat-label">Status Right now</p>
+                    </div>
+                </div>
+
+                <p class="contact-faq-title">Frequently asked questions</p>
+
+                <div class="contact-faq-list">
+                    <details class="contact-faq">
+                        <summary>
+                            Do you take commissions for websites?
+                            <span class="contact-faq-arrow" aria-hidden="true"></span>
+                        </summary>
+                        <p>Answer goes here.</p>
+                    </details>
+
+                    <details class="contact-faq">
+                        <summary>
+                            Can you code me something?
+                            <span class="contact-faq-arrow" aria-hidden="true"></span>
+                        </summary>
+                        <p>Answer goes here.</p>
+                    </details>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+                <h2 class="contact-form-title">Send a message</h2>
+
+                <div class="contact-field">
+                    <label for="contact-name">Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Your name..." required />
+                </div>
+
+                <div class="contact-field">
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject" name="subject" placeholder="Subject..." required />
+                </div>
+
+                <div class="contact-field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" placeholder="Message..." required></textarea>
+                </div>
+
+                <label class="contact-check">
+                    <input type="checkbox" name="is_public" checked />
+                    <span class="contact-check-box" aria-hidden="true"></span>
+                    Show my question and the reply publicly below (after approval)
+                </label>
+
+                <input type="text" name="website" class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <button type="submit" class="contact-button contact-button-main">
+                    Send Message <span>↗</span>
+                </button>
+            </form>
+        </section>
+
+        <section class="contact-slide contact-slide-feed" id="community">
+            <div class="contact-feed">
+                <div class="mini">
+                    <p>COMMUNITY</p>
+                </div>
+
+                <div class="text-content">
+                    <div class="title">
+                        <h1>Questions &amp; replies</h1>
+                    </div>
+                    <div class="About">
+                        <p>Questions people asked and my answers. Only approved messages appear here.</p>
+                    </div>
+                </div>
+
+                <div class="contact-tickets">
+                    <article class="contact-ticket">
+                        <span class="contact-status">Answered</span>
+
+                        <div class="contact-question">
+                            <div class="contact-avatar">A</div>
+                            <div class="contact-question-body">
+                                <p class="contact-question-head">
+                                    <span class="contact-user">Avugtr</span>
+                                    <span class="contact-time">2 days ago</span>
+                                </p>
+                                <p class="contact-question-text">Can you make a Discord bot for my server?</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-reply">
+                            <img class="contact-reply-avatar" src="/images/pfp.webp" alt="Darkelitus" />
+                            <div class="contact-reply-body">
+                                <p class="contact-reply-head">
+                                    <span class="contact-user">Darkelitus</span>
+                                    <span class="contact-badge">OWNER</span>
+                                    <span class="contact-time">2 days ago</span>
+                                </p>
+                                <p class="contact-reply-text">
+                                    Yes, I can! Send me what it should do (commands, roles,
+                                    moderation) and I’ll tell you what’s realistic and how long it
+                                    would take.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="contact-ticket">
+                        <span class="contact-status">Answered</span>
+
+                        <div class="contact-question">
+                            <div class="contact-avatar">A</div>
+                            <div class="contact-question-body">
+                                <p class="contact-question-head">
+                                    <span class="contact-user">Avugtr</span>
+                                    <span class="contact-time">2 days ago</span>
+                                </p>
+                                <p class="contact-question-text">Can you make a Discord bot for my server?</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-reply">
+                            <img class="contact-reply-avatar" src="/images/pfp.webp" alt="Darkelitus" />
+                            <div class="contact-reply-body">
+                                <p class="contact-reply-head">
+                                    <span class="contact-user">Darkelitus</span>
+                                    <span class="contact-badge">OWNER</span>
+                                    <span class="contact-time">2 days ago</span>
+                                </p>
+                                <p class="contact-reply-text">
+                                    Yes, I can! Send me what it should do (commands, roles,
+                                    moderation) and I’ll tell you what’s realistic and how long it
+                                    would take.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+</MainLayout>
