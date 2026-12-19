@@ -99,6 +99,16 @@ body:has(.proj-page) {
     display: flex;
     justify-content: center;
     pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.content-scroll-up {
+    top: 0.7rem;
+    bottom: auto;
+}
+
+.content-scroll.hide {
+    opacity: 0;
 }
 
 .scroll-text {
@@ -114,8 +124,12 @@ body:has(.proj-page) {
     margin: 0;
 }
 
-.scroll-arrow::before {
+.content-scroll-down .scroll-arrow::before {
     content: "↓";
+}
+
+.content-scroll-up .scroll-arrow::before {
+    content: "↑";
 }
 
 .proj-card {
