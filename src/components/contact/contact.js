@@ -438,27 +438,6 @@ const setupForm = () => {
     });
 };
 
-const loaderClosing = () =>
-    new Promise((resolve) => {
-        const loader = document.querySelector('.loader');
-        if (!html.classList.contains('loading') || !loader || loader.classList.contains('hide')) return resolve();
-
-        const observer = new MutationObserver(() => {
-            if (!loader.classList.contains('hide')) return;
-            observer.disconnect();
-            resolve();
-        });
-        observer.observe(loader, { attributes: true, attributeFilter: ['class'] });
-        window.addEventListener(
-            'loader:done',
-            () => {
-                observer.disconnect();
-                resolve();
-            },
-            { once: true }
-        );
-    });
-
 const reveal = (node, delay, from) => {
     node.classList.add('reveal');
     void node.offsetWidth;
@@ -500,11 +479,13 @@ const setupHero = () => {
     items.forEach((node, i) => reveal(node, i * 0.08));
     reveal(form, 0.2, ['3rem', '0']);
 
-    return () => {
+    const start = () => {
         [...items, form].forEach((node) => node.classList.add('in'));
         const firstNumber = stats[0] && stats[0].querySelector('.contact-stat-number');
         if (firstNumber) setTimeout(() => countUp(firstNumber), 500);
     };
+
+    return { start, duration: Math.min(2600, items.length * 80 + 1000) };
 };
 
 const setupScroll = () => {
@@ -552,19 +533,32 @@ const setupLive = () => {
 
 const ready = loadData().catch(() => { });
 ready.then(setupLive);
-if (window.pageLoader) window.pageLoader.wait(ready);
+
+let finishHero;
+const heroDone = new Promise((resolve) => {
+    finishHero = resolve;
+});
+
+if (window.pageLoader) {
+    window.pageLoader.wait(ready);
+    window.pageLoader.wait(heroDone);
+}
 
 setupSearch();
 setupFaq();
 setupForm();
 
 const init = async () => {
-    await ready;
-    if (reduceMotion) return;
-    const startHero = setupHero();
-    setupScroll();
-    await loaderClosing();
-    startHero();
+    try {
+        await ready;
+        if (reduceMotion) return;
+        const hero = setupHero();
+        setupScroll();
+        hero.start();
+        await new Promise((resolve) => setTimeout(resolve, hero.duration));
+    } finally {
+        finishHero();
+    }
 };
 
 init();
