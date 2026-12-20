@@ -27,4 +27,41 @@ body {
     color: #F2EFFA;
 
     font-family: 'Inter', sans-serif;
-}
+}
+
+/* ------------------------------------------------------------------
+   Responsive
+   Desktop (wider than 1700px) is untouched: everything below only
+   applies to smaller screens.
+   - 1201px to 1700px (laptops): the desktop design, scaled down a bit
+     so it fits. All sizes are in rem, so shrinking the root shrinks it.
+   - 1200px and below (tablets / iPad): pages switch to stacked layouts.
+   - 640px and below (phones): tighter spacing and smaller type.
+   ------------------------------------------------------------------ */
+@media (max-width: 1700px) and (min-width: 1201px) {
+    html {
+        font-size: clamp(9px, calc(100vw / 140), 12px);
+    }
+}
+
+@media (max-width: 1200px) {
+    html {
+        font-size: 12px;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    img {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    html {
+        font-size: 11px;
+    }
+}

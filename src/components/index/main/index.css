@@ -425,3 +425,304 @@ html.intro {
     opacity: 0;
     visibility: hidden;
 }
+
+/* ------------------------------------------------------------------
+   Responsive (desktop above 1200px is untouched)
+   ------------------------------------------------------------------ */
+@media (max-width: 1200px) {
+    :root {
+        --nav-height: 5.5rem;
+    }
+
+    /* The artwork becomes a full background behind the text */
+    .section1 {
+        min-height: calc(100svh - var(--nav-height));
+    }
+
+    .sec1-content {
+        padding: 4rem 2.5rem;
+        max-width: 60rem;
+    }
+
+    .sec1-image {
+        width: 75%;
+        opacity: 0.55;
+    }
+
+    .sec1-image::after {
+        background: linear-gradient(to right, #08070E 5%, rgba(8, 7, 14, 0) 80%);
+    }
+
+    .sec1-card p {
+        font-size: 1.375rem;
+    }
+
+    .sec1-text h1 {
+        font-size: 6rem;
+    }
+
+    .sec1-text h3 {
+        margin-top: 2rem;
+        font-size: 2.25rem;
+    }
+
+    .sec1-text p {
+        margin-top: 2.5rem;
+        max-width: 44rem;
+        font-size: 1.75rem;
+    }
+
+    .sec1-buttons {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-top: 3.5rem;
+    }
+
+    .sec1-button {
+        height: 4.25rem;
+        font-size: 1.5rem;
+    }
+
+    .section2 {
+        min-height: 0;
+        gap: 5rem;
+        padding: 5rem 2.5rem;
+    }
+
+    .sec2-header h2 {
+        font-size: 2.75rem;
+    }
+
+    .sec2-header p {
+        font-size: 1.625rem;
+    }
+
+    .sec2-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-top: 3.5rem;
+    }
+
+    .sec2-title h3 {
+        font-size: 1.5rem;
+    }
+
+    .sec2-card > p {
+        font-size: 1.125rem;
+    }
+
+    .sec2-tags span {
+        font-size: 0.95rem;
+    }
+
+    /* About strip: picture + text on top, buttons underneath */
+    .sec2-about {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 1.75rem 2rem;
+        padding: 2rem;
+    }
+
+    .sec2-about img {
+        width: 6.5rem;
+        height: 6.5rem;
+    }
+
+    .sec2-about-text {
+        flex: 1 1 20rem;
+    }
+
+    .sec2-about-text p {
+        font-size: 1.25rem;
+        line-height: 1.4;
+    }
+
+    .sec2-socials {
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .sec2-socials a {
+        min-width: 0;
+        padding: 0 1.75rem;
+        font-size: 1.375rem;
+    }
+
+    .sec2-socials .sec2-about-button {
+        min-width: 0;
+        height: 3.125rem;
+        margin-left: auto;
+        padding: 0 1.75rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .sec1-content {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .sec1-card {
+        height: 2.9rem;
+        gap: 1rem;
+        padding: 0 1.6rem 0 0.8rem;
+    }
+
+    .sec1-card::before {
+        width: 0.9rem;
+        height: 0.9rem;
+    }
+
+    .sec1-card p {
+        font-size: 1.3rem;
+    }
+
+    .sec1-text {
+        margin-top: 1.75rem;
+    }
+
+    .sec1-text h1 {
+        font-size: clamp(3.6rem, 14vw, 5.5rem);
+    }
+
+    .sec1-text h3 {
+        margin-top: 1.5rem;
+        font-size: 1.8rem;
+    }
+
+    .sec1-text p {
+        margin-top: 1.5rem;
+        font-size: 1.5rem;
+        line-height: 1.4;
+    }
+
+    .sec1-buttons {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2.5rem;
+    }
+
+    .sec1-button {
+        width: 100%;
+        height: 4.5rem;
+        font-size: 1.5rem;
+    }
+
+    .section2 {
+        gap: 4rem;
+        padding: 4rem 1.5rem;
+    }
+
+    .sec2-header h2 {
+        font-size: 2.4rem;
+    }
+
+    .sec2-header p {
+        font-size: 1.45rem;
+        line-height: 1.35;
+    }
+
+    .sec2-container {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        margin-top: 2.5rem;
+    }
+
+    .sec2-card > p {
+        font-size: 1.3rem;
+    }
+
+    .sec2-title h3 {
+        font-size: 1.6rem;
+    }
+
+    .sec2-title a {
+        width: 2.4rem;
+        height: 2.4rem;
+        font-size: 1.1rem;
+    }
+
+    .sec2-tags {
+        flex-wrap: wrap;
+    }
+
+    .sec2-tags span {
+        font-size: 1.05rem;
+    }
+
+    .sec2-about {
+        padding: 1.75rem 1.5rem;
+        gap: 1.25rem 1.25rem;
+    }
+
+    .sec2-about img {
+        width: 5.5rem;
+        height: 5.5rem;
+    }
+
+    .sec2-about-text {
+        flex-basis: 12rem;
+    }
+
+    .sec2-about-text span {
+        font-size: 1.1rem;
+    }
+
+    .sec2-about-text h3 {
+        font-size: 1.5rem;
+    }
+
+    .sec2-about-text p {
+        font-size: 1.3rem;
+    }
+
+    .sec2-socials a {
+        flex: 1 1 auto;
+        height: 3.4rem;
+        font-size: 1.4rem;
+    }
+
+    .sec2-socials .sec2-about-button {
+        flex: 0 0 100%;
+        height: 4rem;
+        margin-left: 0;
+    }
+}
+
+/* Phones and tablets held upright: the artwork sits at the top and fades
+   into the text below it */
+@media (max-width: 640px), (max-width: 1200px) and (orientation: portrait) {
+    /* Artwork starts right under the navbar and the text follows it.
+       The hero still fills the screen, so any spare room ends up at the
+       bottom and visitors scroll down to reach the projects. */
+    .section1,
+    .sec1-container {
+        align-items: flex-start;
+    }
+
+    .sec1-container {
+        align-self: stretch;
+    }
+
+    .sec1-content {
+        padding-top: 42svh;
+        padding-bottom: 4rem;
+    }
+
+    .sec1-image {
+        top: 0;
+        bottom: auto;
+        width: 100%;
+        height: 60svh;
+        opacity: 0.6;
+    }
+
+    .sec1-image img {
+        object-position: 60% top;
+    }
+
+    .sec1-image::after {
+        background: linear-gradient(to top, #08070E 8%, rgba(8, 7, 14, 0) 70%);
+    }
+}

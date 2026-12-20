@@ -1,6 +1,6 @@
 import './captcha.css';
 
-const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+import { API_URL } from '../../lib/api.js';
 const OWNER_AVATAR = '/images/pfp.webp';
 const SITE_KEY = import.meta.env?.PUBLIC_TURNSTILE_SITEKEY || '';
 const REQUEST_TIMEOUT = 4000;

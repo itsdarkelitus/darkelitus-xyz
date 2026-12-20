@@ -319,3 +319,239 @@
     opacity: 1;
     transform: none;
 }
+
+/* ------------------------------------------------------------------
+   Responsive (desktop above 1700px is untouched)
+   ------------------------------------------------------------------ */
+@media (max-width: 1700px) {
+    /* Laptops: smaller gap and picture so both columns fit */
+    .about-slide {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+
+    .about-slide:first-child {
+        gap: 8rem;
+    }
+
+    .about-pfp {
+        flex: 0 1 48rem;
+        width: auto;
+        max-width: 48rem;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .about-info {
+        flex: 0 1 64.8rem;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 1200px) {
+    /* Tablets: picture on top, text underneath */
+    .about-slide {
+        min-height: 0;
+        padding: 3.5rem 2.5rem;
+    }
+
+    .about-slide:first-child {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 3.5rem;
+    }
+
+    .about-pfp {
+        flex: none;
+        width: min(100%, 30rem);
+        margin: 0 auto;
+        border-radius: 1.75rem;
+    }
+
+    .about-pfp::after {
+        border-radius: 1.75rem;
+    }
+
+    .about-info {
+        flex: none;
+        width: 100%;
+        max-width: 64rem;
+        margin: 0 auto;
+    }
+
+    .title h1 {
+        font-size: 4.75rem;
+    }
+
+    .about-sub {
+        font-size: 1.75rem;
+    }
+
+    .About p {
+        margin-top: 2.5rem;
+        font-size: 1.6rem;
+        line-height: 1.4;
+    }
+
+    .about-info .about-button {
+        margin-top: 2.75rem;
+    }
+
+    .about-social {
+        font-size: 1.5rem;
+        height: 3.4rem;
+        padding-right: 1.5rem;
+    }
+
+    .about-social img {
+        width: 1.9rem;
+        height: 1.9rem;
+    }
+
+    .about-heading {
+        margin: 0 0 2rem;
+        font-size: 2.75rem;
+    }
+
+    .about-cards {
+        grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+        gap: 1.5rem;
+    }
+
+    .about-card {
+        min-height: 0;
+        padding: 2rem 2rem 2.25rem;
+        border-radius: 2rem;
+    }
+
+    .about-card-title {
+        font-size: 1.8rem;
+    }
+
+    .about-card-desc {
+        font-size: 1.35rem;
+        line-height: 1.35;
+    }
+
+    .about-toolkit {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        margin: 4rem 0 0;
+    }
+
+    .about-tools {
+        gap: 1rem;
+    }
+
+    .about-tools span {
+        height: 3rem;
+        padding: 0 1.25rem;
+        font-size: 1.4rem;
+    }
+
+    .about-contact {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        height: auto;
+        margin-top: 5rem;
+        padding: 2.25rem 2.25rem;
+    }
+
+    .about-contact-text h2 {
+        font-size: 2.1rem;
+    }
+
+    .about-contact-text p {
+        font-size: 1.2rem;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-slide {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .about-slide:first-child {
+        gap: 2.5rem;
+    }
+
+    .about-pfp {
+        width: min(100%, 24rem);
+    }
+
+    .mini p {
+        font-size: 1.3rem;
+    }
+
+    .title h1 {
+        margin-top: 0.75rem;
+        font-size: 3.8rem;
+    }
+
+    .about-sub {
+        font-size: 1.55rem;
+    }
+
+    .About p {
+        margin-top: 1.75rem;
+        font-size: 1.45rem;
+    }
+
+    .about-info .about-button {
+        width: 100%;
+        min-width: 0;
+        height: 4.5rem;
+        margin-top: 2.25rem;
+    }
+
+    .about-find-title {
+        font-size: 1.3rem;
+    }
+
+    .about-socials {
+        gap: 0.75rem;
+        padding-left: 0;
+        margin-top: 0.75rem;
+    }
+
+    .about-social {
+        font-size: 1.4rem;
+        padding: 0 1.25rem 0 0.75rem;
+        gap: 0.6rem;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .about-card {
+        padding: 1.75rem 1.5rem 2rem;
+        border-width: 2px;
+    }
+
+    .about-heading {
+        font-size: 2.4rem;
+    }
+
+    .about-tools span {
+        font-size: 1.3rem;
+        height: 2.9rem;
+    }
+
+    .about-contact {
+        padding: 1.75rem 1.5rem;
+        margin-top: 3.5rem;
+    }
+
+    .about-contact .about-button {
+        width: 100%;
+        height: 4.5rem;
+    }
+
+    .about-contact-text h2 {
+        font-size: 1.85rem;
+    }
+}

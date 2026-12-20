@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+import { API_URL } from '../../../lib/api.js';
 
 const html = document.documentElement;
 const title = document.querySelector('.sec1-text h1');

@@ -17,7 +17,7 @@ const path = clean(Astro.url.pathname);
         <p>Darkelitus</p>
     </a>
 
-    <ul class="links">
+    <ul class="links" id="nav-links">
         {links.map((link) => (
             <li>
                 <a
@@ -39,7 +39,55 @@ const path = clean(Astro.url.pathname);
             height="40"
         />
     </div>
+
+    <!-- Only shown on phones -->
+    <button
+        type="button"
+        class="menu-button"
+        aria-controls="nav-links"
+        aria-expanded="false"
+        aria-label="Open menu"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
 </nav>
+
+<script>
+    const nav = document.querySelector(".navbar");
+    const button = nav?.querySelector<HTMLButtonElement>(".menu-button");
+
+    if (nav && button) {
+        const setOpen = (open: boolean) => {
+            nav.classList.toggle("menu-open", open);
+            button.setAttribute("aria-expanded", String(open));
+            button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+
+        button.addEventListener("click", () =>
+            setOpen(!nav.classList.contains("menu-open")),
+        );
+
+        // Close when a link is picked, on Escape, on a tap outside,
+        // or when the screen gets wide enough for the normal navbar.
+        nav.querySelectorAll(".links a").forEach((link) =>
+            link.addEventListener("click", () => setOpen(false)),
+        );
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && nav.classList.contains("menu-open")) {
+                setOpen(false);
+                button.focus();
+            }
+        });
+        document.addEventListener("click", (e) => {
+            if (!nav.contains(e.target as Node)) setOpen(false);
+        });
+        window.matchMedia("(min-width: 641px)").addEventListener("change", (e) => {
+            if (e.matches) setOpen(false);
+        });
+    }
+</script>
 
 <style>
     .navbar {
@@ -105,5 +153,168 @@ const path = clean(Astro.url.pathname);
         width: 2.5rem;
         height: 2.5rem;
         cursor: pointer;
+    }
+
+    /* Tablet: keep one row, less side padding */
+    @media (max-width: 1200px) {
+        .navbar {
+            height: 5.5rem;
+            padding: 0 2.5rem;
+        }
+
+        .links {
+            gap: 1.75rem;
+        }
+
+        .links a {
+            font-size: 1.375rem;
+        }
+    }
+
+    .menu-button {
+        display: none;
+    }
+
+    /* Phone: hamburger button that opens the links as a dropdown */
+    @media (max-width: 640px) {
+        .navbar {
+            height: 5.5rem;
+            padding: 0 1.5rem;
+            gap: 1.25rem;
+        }
+
+        .logo {
+            gap: 0.75rem;
+        }
+
+        .logo img,
+        .toggle img {
+            width: 2.25rem;
+            height: 2.25rem;
+        }
+
+        .logo p {
+            font-size: 1.4545rem;
+        }
+
+        .toggle {
+            margin-left: auto;
+        }
+
+        .menu-button {
+            position: relative;
+            display: block;
+            width: 3.6rem;
+            height: 3.6rem;
+            padding: 0;
+            border: 1px solid #352162;
+            border-radius: 1rem;
+            background-color: #110c29;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .menu-button:hover,
+        .menu-open .menu-button {
+            border-color: #7041d9;
+        }
+
+        .menu-button:focus-visible {
+            outline: 2px solid #a56bff;
+            outline-offset: 2px;
+        }
+
+        .menu-button span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1.6rem;
+            height: 2px;
+            margin-left: -0.8rem;
+            border-radius: 2px;
+            background-color: #f2effa;
+            transition: transform 0.3s ease, opacity 0.2s ease;
+        }
+
+        .menu-button span:nth-child(1) {
+            transform: translateY(-0.5rem);
+        }
+
+        .menu-button span:nth-child(3) {
+            transform: translateY(0.5rem);
+        }
+
+        /* Lines turn into an X when open */
+        .menu-open .menu-button span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+
+        .menu-open .menu-button span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-open .menu-button span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+
+        .links {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            gap: 0;
+            padding: 0.5rem 1.5rem 1.25rem;
+            transform: translateY(-0.75rem);
+            border-bottom: 1px solid #352162;
+            background-color: #08070e;
+            box-shadow: 0 1.5rem 2.5rem rgba(8, 7, 14, 0.7);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+        }
+
+        .menu-open .links {
+            transform: none;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+        }
+
+        .links li + li {
+            border-top: 1px solid #1f1244;
+        }
+
+        .links a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 0.25rem;
+            font-size: 1.8rem;
+        }
+
+        .links a::after {
+            content: "↗";
+            font-size: 1.4rem;
+            color: #7041d9;
+        }
+
+        .links a.active {
+            color: #a56bff;
+        }
+
+        .links a.active:hover {
+            color: #a56bff;
+        }
+    }
+
+    @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+        .links,
+        .menu-open .links,
+        .menu-button span {
+            transition: none;
+        }
     }
 </style>

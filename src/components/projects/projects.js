@@ -1,4 +1,4 @@
-const API_URL = (import.meta.env?.PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+import { API_URL } from '../../lib/api.js';
 
 const track = document.querySelector('.proj-track');
 const selection = document.querySelector('.proj-selection');
@@ -152,6 +152,10 @@ const markActive = () => {
     scrollDown.classList.toggle('hide', index === slides.length - 1);
 };
 
+// On tablets and phones the track is not its own scroll box (the page just
+// scrolls normally), so the slide-show wheel and key handling is skipped.
+const slideMode = () => track.scrollHeight > track.clientHeight + 1;
+
 const canScrollInside = (direction) => {
     const slide = slides[index];
     const top = slide.offsetTop;
@@ -204,6 +208,7 @@ const init = () => {
     window.addEventListener(
         'wheel',
         (e) => {
+            if (!slideMode()) return;
             if (Math.abs(e.deltaY) < 4) return;
             const direction = e.deltaY > 0 ? 1 : -1;
             if (canScrollInside(direction)) return;
@@ -225,6 +230,7 @@ const init = () => {
     );
 
     window.addEventListener('keydown', (e) => {
+        if (!slideMode()) return;
         if (e.target.closest('input, textarea, select')) return;
         const keys = {
             ArrowDown: 1,
@@ -247,10 +253,11 @@ const init = () => {
     });
 
     window.addEventListener('resize', () => {
+        if (!slideMode()) return;
         track.scrollTo({ top: slides[index].offsetTop });
     });
 };
 
 const ready = loadProjects().then(init);
 
-if (window.pageLoader) window.pageLoader.wait(ready);
+if (window.pageLoader) window.pageLoader.wait(ready);

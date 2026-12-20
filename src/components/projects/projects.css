@@ -278,3 +278,186 @@ body:has(.proj-page) {
 .proj-button-alt.proj-button-off:hover {
     border-color: #7041D9;
 }
+
+/* ------------------------------------------------------------------
+   Responsive (desktop above 1700px is untouched)
+   ------------------------------------------------------------------ */
+@media (max-width: 1700px) {
+    .proj-slide {
+        padding-left: 6rem;
+        padding-right: 6rem;
+    }
+
+    .proj-card {
+        gap: 5rem;
+    }
+
+    .proj-selection {
+        right: 2.5rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    /* Tablets and phones: a normal scrolling page instead of the
+       full-screen slide show, with each project as a stacked card */
+    body:has(.proj-page) {
+        height: auto;
+        overflow: visible;
+    }
+
+    .proj-page {
+        flex: 1 0 auto;
+    }
+
+    .proj-track {
+        height: auto;
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+
+    .proj-slide {
+        min-height: 0;
+        padding: 0 2.5rem 2.5rem;
+    }
+
+    .proj-slide:first-child {
+        padding-top: 3.5rem;
+    }
+
+    .proj-selection,
+    .content-scroll {
+        display: none;
+    }
+
+    .section {
+        margin-bottom: 3rem;
+    }
+
+    .title h1 {
+        font-size: 4.5rem;
+    }
+
+    .About p {
+        font-size: 1.6rem;
+        line-height: 1.35;
+    }
+
+    .proj-card,
+    .proj-reverse {
+        flex-direction: column;
+        gap: 2rem;
+        max-width: 64rem;
+        min-height: 0;
+        padding: 1.5rem 1.5rem 2rem;
+        border-radius: 2rem;
+    }
+
+    .proj-image {
+        flex: none;
+        aspect-ratio: 16 / 10;
+        border-radius: 1.5rem;
+    }
+
+    .proj-info {
+        padding: 0 0.75rem;
+    }
+
+    .proj-number {
+        margin: 0;
+        font-size: 4rem;
+        line-height: 1;
+    }
+
+    .proj-title {
+        margin-top: 0.75rem;
+        font-size: 3rem;
+    }
+
+    .proj-desc {
+        max-width: none;
+        font-size: 1.5rem;
+        line-height: 1.35;
+    }
+
+    .proj-tags {
+        flex-wrap: wrap;
+    }
+
+    .proj-tags span {
+        height: 2.4rem;
+        font-size: 1.05rem;
+    }
+
+    .proj-buttons {
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .proj-button {
+        height: 3.75rem;
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .proj-slide {
+        padding: 0 1.5rem 1.75rem;
+    }
+
+    .proj-slide:first-child {
+        padding-top: 2.5rem;
+    }
+
+    .mini p {
+        font-size: 1.3rem;
+    }
+
+    .title h1 {
+        font-size: 3.8rem;
+    }
+
+    .About p {
+        font-size: 1.45rem;
+    }
+
+    .proj-card,
+    .proj-reverse {
+        gap: 1.5rem;
+        padding: 1.1rem 1.1rem 1.5rem;
+        border-radius: 1.75rem;
+    }
+
+    .proj-image {
+        border-radius: 1.25rem;
+    }
+
+    .proj-info {
+        padding: 0 0.4rem;
+    }
+
+    .proj-number {
+        font-size: 3rem;
+    }
+
+    .proj-title {
+        font-size: 2.4rem;
+    }
+
+    .proj-desc {
+        font-size: 1.4rem;
+    }
+
+    .proj-buttons {
+        flex-direction: column;
+    }
+
+    .proj-button,
+    .proj-button-main,
+    .proj-button-alt {
+        width: 100%;
+        min-width: 0;
+        height: 4.25rem;
+        font-size: 1.4rem;
+    }
+}
