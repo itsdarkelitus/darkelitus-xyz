@@ -20,6 +20,13 @@ const safeUrl = (value) => {
     return null;
 };
 
+const disableButton = (link, text) => {
+    link.removeAttribute('href');
+    link.classList.add('proj-button-off');
+    link.setAttribute('aria-disabled', 'true');
+    link.textContent = text;
+};
+
 const fetchProjects = async () => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
@@ -37,7 +44,6 @@ const buildSlide = (project, i) => {
     const slide = cardTemplate.content.firstElementChild.cloneNode(true);
     const card = slide.querySelector('.proj-card');
     const img = slide.querySelector('.proj-image img');
-    const slug = String(project.slug || '');
 
     slide.id = 'project-' + (i + 1);
     if (i % 2 === 1) card.classList.add('proj-reverse');
@@ -64,7 +70,15 @@ const buildSlide = (project, i) => {
 
     const main = slide.querySelector('.proj-button-main');
     const alt = slide.querySelector('.proj-button-alt');
-    main.href = '/projects/' + encodeURIComponent(slug);
+
+    const live = safeUrl(project.live_url);
+    if (live) {
+        main.href = live;
+        main.target = '_blank';
+        main.rel = 'noopener noreferrer';
+    } else {
+        disableButton(main, 'Not available');
+    }
 
     const source = safeUrl(project.source_url);
     if (source) {
@@ -72,7 +86,7 @@ const buildSlide = (project, i) => {
         alt.target = '_blank';
         alt.rel = 'noopener noreferrer';
     } else {
-        alt.remove();
+        disableButton(alt, 'Private repository');
     }
 
     return slide;

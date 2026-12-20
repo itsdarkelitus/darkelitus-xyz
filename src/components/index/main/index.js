@@ -31,7 +31,17 @@ const buildCard = (project) => {
     }
 
     card.querySelector('h3').textContent = project.title || '';
-    card.querySelector('.sec2-title a').href = '/projects/' + encodeURIComponent(String(project.slug || ''));
+
+    const link = card.querySelector('.sec2-title a');
+    const live = safeUrl(project.live_url);
+    if (live) {
+        link.href = live;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+    } else {
+        link.removeAttribute('href');
+    }
+
     card.querySelector(':scope > p').textContent = clip(project.description || '', 110);
 
     const tags = card.querySelector('.sec2-tags');

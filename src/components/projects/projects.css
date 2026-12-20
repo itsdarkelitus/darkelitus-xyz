@@ -257,3 +257,24 @@ body:has(.proj-page) {
 .proj-button-alt:hover {
     border-color: #A56BFF;
 }
+
+.proj-button-off {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.proj-button-main.proj-button-off {
+    justify-content: center;
+}
+
+.proj-button-main.proj-button-off:hover {
+    background-color: #7041D9;
+}
+
+.proj-button-alt.proj-button-off {
+    padding: 0 1.5rem;
+}
+
+.proj-button-alt.proj-button-off:hover {
+    border-color: #7041D9;
+}
