@@ -9,6 +9,12 @@ html {
     font-size: clamp(75%, calc(30% + 0.25vw), 100%);
 }
 
+/* <main> wraps every page for SEO/accessibility but adds no box,
+   so page layouts work exactly as before */
+main#content {
+    display: contents;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -21,4 +27,4 @@ body {
     color: #F2EFFA;
 
     font-family: 'Inter', sans-serif;
-}
+}

@@ -4,7 +4,16 @@ import "../components/contact/contact.css";
 import "../components/contact/captcha.css";
 ---
 
-<MainLayout title="Contact | Darkelitus" loader="always">
+<MainLayout
+    title="Contact Darkelitus | Ask Me Anything"
+    description="Send Darkelitus a message or ask a question. Messages go straight to me on Discord, and public replies show up on this page."
+    jsonLd={{
+        "@type": "ContactPage",
+        name: "Contact Darkelitus",
+        url: "https://darkelitus.xyz/contact/",
+        about: { "@id": "https://darkelitus.xyz/#person" },
+    }}
+>
     <div class="contact-page">
         <section class="contact-slide" id="contact">
             <div class="contact-left">

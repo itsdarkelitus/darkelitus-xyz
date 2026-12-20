@@ -1,24 +1,30 @@
 ---
 const links = [
     { name: "Home", href: "/" },
-    { name: "Projects", href: "/projects" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Projects", href: "/projects/" },
+    { name: "About", href: "/about/" },
+    { name: "Contact", href: "/contact/" },
 ];
 
-const path = Astro.url.pathname;
+// Works with and without a trailing slash (dev vs. build)
+const clean = (p: string) => p.replace(/\/+$/, "") || "/";
+const path = clean(Astro.url.pathname);
 ---
 
-<nav class="navbar">
-    <div class="logo">
-        <img src="/favicon.svg" alt="Darkelitus logo" />
+<nav class="navbar" aria-label="Main">
+    <a class="logo" href="/" aria-label="Darkelitus, home">
+        <img src="/favicon.svg" alt="" width="40" height="40" />
         <p>Darkelitus</p>
-    </div>
+    </a>
 
     <ul class="links">
         {links.map((link) => (
             <li>
-                <a href={link.href} class:list={{ active: path === link.href }}>
+                <a
+                    href={link.href}
+                    class:list={{ active: path === clean(link.href) }}
+                    aria-current={path === clean(link.href) ? "page" : undefined}
+                >
                     {link.name}
                 </a>
             </li>
@@ -26,7 +32,12 @@ const path = Astro.url.pathname;
     </ul>
 
     <div class="toggle">
-        <img src="/art/darkelitus-moon-75x75.webp" alt="Toggle theme" />
+        <img
+            src="/art/darkelitus-moon-75x75.webp"
+            alt="Toggle theme"
+            width="40"
+            height="40"
+        />
     </div>
 </nav>
 
@@ -43,6 +54,8 @@ const path = Astro.url.pathname;
     }
 
     .logo {
+        color: inherit;
+        text-decoration: none;
         display: flex;
         align-items: center;
         gap: 1.125rem;

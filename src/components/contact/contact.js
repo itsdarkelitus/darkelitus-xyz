@@ -470,44 +470,54 @@ const countUp = (node) => {
     requestAnimationFrame(step);
 };
 
+// Elements are hidden right away (while the loader still covers the page) and
+// animate in once the loader is gone. Things that come from the API (FAQ,
+// tickets, the answered count) animate in when they arrive, so the static part
+// of the page never has to wait for the API.
 const setupHero = () => {
     const items = [
         ...document.querySelectorAll(
-            '.contact-left .mini, .contact-left .title, .contact-left .About, .contact-search, .contact-stat, .contact-faq-title, .contact-faq'
+            '.contact-left .mini, .contact-left .title, .contact-left .About, .contact-search, .contact-stat, .contact-faq-title'
         ),
     ];
     items.forEach((node, i) => reveal(node, i * 0.08));
     reveal(form, 0.2, ['3rem', '0']);
 
-    const start = () => {
-        [...items, form].forEach((node) => node.classList.add('in'));
-        const firstNumber = stats[0] && stats[0].querySelector('.contact-stat-number');
-        if (firstNumber) setTimeout(() => countUp(firstNumber), 500);
-    };
-
-    return { start, duration: Math.min(2600, items.length * 80 + 1000) };
+    return () => [...items, form].forEach((node) => node.classList.add('in'));
 };
 
-const setupScroll = () => {
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('in');
-                observer.unobserve(entry.target);
-            });
-        },
-        { threshold: 0.15 }
+const setupFaqReveal = () => {
+    const faqs = [...document.querySelectorAll('.contact-faq')];
+    faqs.forEach((node, i) => reveal(node, 0.3 + i * 0.08));
+    // two frames so the hidden state is painted before the transition starts
+    requestAnimationFrame(() =>
+        requestAnimationFrame(() => faqs.forEach((node) => node.classList.add('in')))
     );
+};
 
+const scrollObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            scrollObserver.unobserve(entry.target);
+        });
+    },
+    { threshold: 0.15 }
+);
+
+const setupScroll = () => {
     document.querySelectorAll('.contact-feed .mini, .contact-feed .title, .contact-feed .About').forEach((node, i) => {
         reveal(node, i * 0.1);
-        observer.observe(node);
+        scrollObserver.observe(node);
     });
+};
+
+const setupTicketReveal = () => {
     document.querySelectorAll('.contact-ticket').forEach((node, i) => {
         node.classList.remove('contact-fresh');
         reveal(node, i * 0.1);
-        observer.observe(node);
+        scrollObserver.observe(node);
     });
 };
 
@@ -531,25 +541,31 @@ const setupLive = () => {
     if (!document.hidden) start();
 };
 
-const ready = loadData().catch(() => { });
-ready.then(setupLive);
-
 const loaderDone = () => (window.pageLoader ? window.pageLoader.done : Promise.resolve());
 
-if (window.pageLoader) window.pageLoader.wait(ready);
+const ready = loadData().catch(() => { });
+ready.then(setupLive);
 
 setupSearch();
 setupFaq();
 setupForm();
 
 const init = async () => {
-    await ready;
     if (reduceMotion) return;
-    // Hide the elements now (still under the loader), animate once it's gone
-    const hero = setupHero();
-    setupScroll();
-    await loaderDone();
-    hero.start();
+
+    // Hide the static content now, before the loader goes away.
+    const startHero = setupHero();
+    const heroShown = loaderDone().then(() => {
+        startHero();
+        setupScroll();
+    });
+
+    // API content animates in once both the loader is gone and the data is here.
+    await Promise.all([ready, heroShown]);
+    setupFaqReveal();
+    setupTicketReveal();
+    const firstNumber = stats[0] && stats[0].querySelector('.contact-stat-number');
+    if (firstNumber) setTimeout(() => countUp(firstNumber), 300);
 };
 
 init();

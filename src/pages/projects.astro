@@ -3,9 +3,40 @@ import MainLayout from "../layouts/MainLayout.astro";
 import "../components/projects/projects.css";
 ---
 
-<MainLayout title="Projects | Darkelitus" loader="always">
+<MainLayout
+    title="Projects by Darkelitus | Tools, Websites & Experiments"
+    description="A collection of projects, tools and experiments built by Darkelitus. Browse them and see what I've been working on."
+    jsonLd={{
+        "@type": "CollectionPage",
+        name: "Projects by Darkelitus",
+        url: "https://darkelitus.xyz/projects/",
+        about: { "@id": "https://darkelitus.xyz/#person" },
+    }}
+>
     <div class="proj-page">
-        <div class="proj-track"></div>
+        <div class="proj-track">
+            <!-- Shown in the HTML so search engines see the heading; the
+                 script replaces it once the projects have loaded. -->
+            <section class="proj-slide" id="project-1">
+                <div class="section">
+                    <div class="mini">
+                        <p>PROJECTS</p>
+                    </div>
+                    <div class="text-content">
+                        <div class="title">
+                            <h1>Things I've built.</h1>
+                        </div>
+                        <div class="About">
+                            <p>
+                                A collection of random projects, tools, and
+                                experiments. Scroll down and click one to find
+                                out more.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
 
         <nav class="proj-selection" aria-label="Projects"></nav>
 
@@ -48,7 +79,7 @@ import "../components/projects/projects.css";
         <section class="proj-slide">
             <div class="proj-card">
                 <div class="proj-image">
-                    <img src="" alt="" />
+                    <img src="" alt="" loading="lazy" decoding="async" />
                 </div>
 
                 <div class="proj-info">
@@ -74,4 +105,4 @@ import "../components/projects/projects.css";
     <script>
         import "../components/projects/projects.js";
     </script>
-</MainLayout>
+</MainLayout>

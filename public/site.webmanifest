@@ -1,0 +1,14 @@
+{
+    "name": "Darkelitus",
+    "short_name": "Darkelitus",
+    "description": "Developer, gamer and streamer from the Netherlands.",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#08070e",
+    "theme_color": "#08070e",
+    "icons": [
+        { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+        { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+        { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+    ]
+}

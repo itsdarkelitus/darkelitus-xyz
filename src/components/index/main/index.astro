@@ -3,7 +3,10 @@ import MainLayout from "../../../layouts/MainLayout.astro";
 import "./index.css";
 ---
 
-<MainLayout title="Home Page | Darkelitus">
+<MainLayout
+    title="Darkelitus | Developer, Gamer & Streamer"
+    description="Hi, I'm Darkelitus: a developer, gamer and streamer from the Netherlands. Explore my projects, read about me, or send me a question."
+>
     <script is:inline>
         document.documentElement.classList.add("intro");
         setTimeout(
@@ -33,16 +36,23 @@ import "./index.css";
                     </p>
                 </div>
                 <div class="sec1-buttons">
-                    <a href="/projects" class="sec1-button">
+                    <a href="/projects/" class="sec1-button">
                         Explore my Work
                     </a>
-                    <a href="/about" class="sec1-button">
+                    <a href="/about/" class="sec1-button">
                         Learn more
                     </a>
                 </div>
             </div>
             <div class="sec1-image">
-                <img src="/art/background.png" alt="Background" />
+                <img
+                    src="/art/background.webp"
+                    alt=""
+                    width="1400"
+                    height="1125"
+                    fetchpriority="high"
+                    decoding="async"
+                />
             </div>
         </div>
     </div>
@@ -61,7 +71,14 @@ import "./index.css";
         </div>
 
         <div class="sec2-about" id="about-preview">
-            <img src="/images/pfp.webp" alt="My avatar" />
+            <img
+                src="/images/pfp.webp"
+                alt="Profile picture of Darkelitus"
+                width="842"
+                height="842"
+                loading="lazy"
+                decoding="async"
+            />
 
             <div class="sec2-about-text">
                 <span>ABOUT ME</span>
@@ -76,7 +93,7 @@ import "./index.css";
                 <a href="YOUR_DISCORD_LINK">Discord</a>
                 <a href="YOUR_TWITCH_LINK">Twitch</a>
                 <a href="YOUR_X_LINK">X</a>
-                <a href="/about" class="sec2-about-button">
+                <a href="/about/" class="sec2-about-button">
                     More about me ↗
                 </a>
             </div>
@@ -85,7 +102,7 @@ import "./index.css";
 
     <template id="sec2-card-template">
         <div class="sec2-card">
-            <img src="" alt="" />
+            <img src="" alt="" loading="lazy" decoding="async" />
 
             <div class="sec2-title">
                 <h3></h3>

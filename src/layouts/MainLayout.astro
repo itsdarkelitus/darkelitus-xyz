@@ -5,25 +5,115 @@ import Loader from "../components/Loader.astro";
 
 import "../styles/global.css";
 
-const { title = "darkelitus.xyz" } = Astro.props;
+interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    noindex?: boolean;
+    jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const SITE_NAME = "Darkelitus";
+const DEFAULT_DESCRIPTION =
+    "Darkelitus is a developer, gamer and streamer from the Netherlands. See my projects, learn more about me and ask me anything.";
+
+const {
+    title = "Darkelitus | Developer, Gamer & Streamer",
+    description = DEFAULT_DESCRIPTION,
+    image = "/og-image.jpg",
+    imageAlt = "Darkelitus, developer, gamer and streamer",
+    noindex = false,
+    jsonLd,
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://darkelitus.xyz");
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+
+// Structured data that is the same on every page: who the site is about.
+const person = {
+    "@type": "Person",
+    "@id": new URL("/#person", site).href,
+    name: "Darkelitus",
+    alternateName: "Dark",
+    url: site.href,
+    image: new URL("/images/pfp.webp", site).href,
+    jobTitle: "Developer",
+    description: DEFAULT_DESCRIPTION,
+};
+const website = {
+    "@type": "WebSite",
+    "@id": new URL("/#website", site).href,
+    name: SITE_NAME,
+    url: site.href,
+    inLanguage: "en",
+    publisher: { "@id": person["@id"] },
+};
+const extra = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [person, website, ...extra],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
+
         <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="author" content="Darkelitus" />
+        <link rel="canonical" href={canonical} />
+        <meta
+            name="robots"
+            content={noindex
+                ? "noindex, follow"
+                : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+        />
+
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta name="theme-color" content="#08070e" />
+        <meta name="color-scheme" content="dark" />
+
+        <!-- Open Graph (Discord, Facebook, LinkedIn, ...) -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+
+        <!-- X / Twitter -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+
+        <script
+            type="application/ld+json"
+            is:inline
+            set:html={JSON.stringify(structuredData)}
+        />
 
         <script is:inline>
             document.documentElement.classList.add('js');
         </script>
 
         <script is:inline>
-            // Loader runs on every page for 0.5s; page animations wait for
+            // The loader shows on every page until it has loaded; animations wait for
             // pageLoader.done (or the "loader:done" event) before starting.
             (function () {
                 var d = document.documentElement;
@@ -59,7 +149,9 @@ const { title = "darkelitus.xyz" } = Astro.props;
     <body>
         <Loader />
         <Navbar />
-        <slot />
+        <main id="content">
+            <slot />
+        </main>
         <Footer />
     </body>
 </html>

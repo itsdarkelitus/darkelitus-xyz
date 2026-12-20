@@ -3,8 +3,12 @@ import MainLayout from "../layouts/MainLayout.astro";
 import "../components/notfound/notfound.css";
 ---
 
-<MainLayout title="404 | Darkelitus">
-  <main class="nf-page">
+<MainLayout
+  title="Page not found | Darkelitus"
+  description="This page doesn't exist. Head back to the Darkelitus homepage."
+  noindex
+>
+  <div class="nf-page">
     <div class="nf-glow" aria-hidden="true"></div>
 
     <section class="nf-card">
@@ -15,5 +19,5 @@ import "../components/notfound/notfound.css";
         The page you're looking for was moved, deleted, or maybe never existed.
       </p>
     </section>
-  </main>
-</MainLayout>
+  </div>
+</MainLayout>

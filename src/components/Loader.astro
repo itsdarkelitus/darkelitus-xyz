@@ -131,13 +131,12 @@
 </style>
 
 <script>
-    // The loader is shown for a fixed 0.5s. HTML, images and API data keep
-    // loading behind it as normal; only the page animations wait for it.
+    // The loader covers the page while the HTML, CSS and images load, and
+    // goes away as soon as the page has finished loading (no forced minimum
+    // time). Page animations wait for it; API data keeps loading on its own.
     const html = document.documentElement;
     const loader = document.querySelector(".loader");
     const pageLoader = (window as any).pageLoader;
-
-    const LOADER_TIME = 500;
 
     const finish = () => {
         if (pageLoader) pageLoader.finish();
@@ -148,13 +147,14 @@
     };
 
     if (html.classList.contains("loading") && loader) {
-        // performance.now() counts from when the page started loading
-        const wait = Math.max(0, LOADER_TIME - performance.now());
-        setTimeout(() => {
+        const close = () => {
             // Fade the loader out and start the page animations together
             loader.classList.add("hide");
             finish();
             setTimeout(() => loader.classList.remove("hide"), 500);
-        }, wait);
+        };
+
+        if (document.readyState === "complete") close();
+        else window.addEventListener("load", close, { once: true });
     }
 </script>
