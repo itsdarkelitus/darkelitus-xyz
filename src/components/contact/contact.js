@@ -438,16 +438,25 @@ const setupForm = () => {
     });
 };
 
-const loaderFinished = () =>
+const loaderClosing = () =>
     new Promise((resolve) => {
-        if (!html.classList.contains('loading')) return resolve();
-        window.addEventListener('loader:done', resolve, { once: true });
-        const check = setInterval(() => {
-            if (!html.classList.contains('loading')) {
-                clearInterval(check);
+        const loader = document.querySelector('.loader');
+        if (!html.classList.contains('loading') || !loader || loader.classList.contains('hide')) return resolve();
+
+        const observer = new MutationObserver(() => {
+            if (!loader.classList.contains('hide')) return;
+            observer.disconnect();
+            resolve();
+        });
+        observer.observe(loader, { attributes: true, attributeFilter: ['class'] });
+        window.addEventListener(
+            'loader:done',
+            () => {
+                observer.disconnect();
                 resolve();
-            }
-        }, 100);
+            },
+            { once: true }
+        );
     });
 
 const reveal = (node, delay, from) => {
@@ -554,7 +563,7 @@ const init = async () => {
     if (reduceMotion) return;
     const startHero = setupHero();
     setupScroll();
-    await loaderFinished();
+    await loaderClosing();
     startHero();
 };
 
