@@ -47,17 +47,7 @@ const loadImages = () => {
     );
 };
 
-const loaderFinished = () =>
-    new Promise((resolve) => {
-        if (!html.classList.contains('loading')) return resolve();
-        window.addEventListener('loader:done', resolve, { once: true });
-        const check = setInterval(() => {
-            if (!html.classList.contains('loading')) {
-                clearInterval(check);
-                resolve();
-            }
-        }, 100);
-    });
+const loaderFinished = () => (window.pageLoader ? window.pageLoader.done : Promise.resolve());
 
 const reveal = (el, delay, from) => {
     el.classList.add('reveal');
@@ -133,4 +123,4 @@ const init = async () => {
 const ready = loadImages();
 if (window.pageLoader) window.pageLoader.wait(ready);
 
-init();
+init();

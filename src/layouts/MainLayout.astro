@@ -23,14 +23,34 @@ const { title = "darkelitus.xyz" } = Astro.props;
         </script>
 
         <script is:inline>
+            // Loader runs on every page for 0.5s; page animations wait for
+            // pageLoader.done (or the "loader:done" event) before starting.
             (function () {
                 var d = document.documentElement;
-                try {
-                    if (sessionStorage.getItem('loader-seen')) return;
-                } catch (e) {}
+                var resolveDone;
+                var loader = {
+                    finished: false,
+                    // Kept so existing page scripts can still call it; the
+                    // loader no longer waits on anything.
+                    wait: function (p) {
+                        return p;
+                    },
+                    done: new Promise(function (r) {
+                        resolveDone = r;
+                    }),
+                    finish: function () {
+                        if (this.finished) return;
+                        this.finished = true;
+                        d.classList.remove('loading');
+                        resolveDone();
+                        window.dispatchEvent(new Event('loader:done'));
+                    },
+                };
+                window.pageLoader = loader;
                 d.classList.add('loading');
+                // Safety net in case something never finishes.
                 setTimeout(function () {
-                    d.classList.remove('loading');
+                    loader.finish();
                 }, 8000);
             })();
         </script>
@@ -42,4 +62,4 @@ const { title = "darkelitus.xyz" } = Astro.props;
         <slot />
         <Footer />
     </body>
-</html>
+</html>

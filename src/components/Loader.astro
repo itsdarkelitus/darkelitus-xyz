@@ -50,13 +50,19 @@
         transition: opacity 0.5s ease;
     }
 
-    html.loading .loader {
+    html.loading .loader,
+    .loader.hide {
         display: block;
     }
 
     .loader.hide {
         opacity: 0;
         pointer-events: none;
+    }
+
+    /* Hold every CSS animation on the page until the loader is done */
+    html.loading body *:not(.loader, .loader *) {
+        animation-play-state: paused !important;
     }
 
     .loader-star {
@@ -125,51 +131,30 @@
 </style>
 
 <script>
+    // The loader is shown for a fixed 0.5s. HTML, images and API data keep
+    // loading behind it as normal; only the page animations wait for it.
     const html = document.documentElement;
     const loader = document.querySelector(".loader");
     const pageLoader = (window as any).pageLoader;
 
-    let seen = false;
-    try {
-        seen = !!sessionStorage.getItem("loader-seen");
-    } catch {}
-    const MIN_TIME = seen ? 500 : 1500;
+    const LOADER_TIME = 500;
 
     const finish = () => {
-        html.classList.remove("loading");
-        window.dispatchEvent(new Event("loader:done"));
-    };
-
-    const waitForTasks = async () => {
-        const tasks = pageLoader ? pageLoader.tasks : [];
-        let count;
-        do {
-            count = tasks.length;
-            await Promise.allSettled(tasks);
-        } while (tasks.length !== count);
+        if (pageLoader) pageLoader.finish();
+        else {
+            html.classList.remove("loading");
+            window.dispatchEvent(new Event("loader:done"));
+        }
     };
 
     if (html.classList.contains("loading") && loader) {
-        const started = performance.now();
-        let closed = false;
-
-        const close = () => {
-            if (closed) return;
-            closed = true;
-            try {
-                sessionStorage.setItem("loader-seen", "1");
-            } catch {}
+        // performance.now() counts from when the page started loading
+        const wait = Math.max(0, LOADER_TIME - performance.now());
+        setTimeout(() => {
+            // Fade the loader out and start the page animations together
             loader.classList.add("hide");
-            setTimeout(finish, 500);
-        };
-
-        const ready = async () => {
-            await waitForTasks();
-            const wait = Math.max(0, MIN_TIME - (performance.now() - started));
-            setTimeout(close, wait);
-        };
-
-        if (document.readyState === "complete") ready();
-        else window.addEventListener("load", ready, { once: true });
+            finish();
+            setTimeout(() => loader.classList.remove("hide"), 500);
+        }, wait);
     }
 </script>

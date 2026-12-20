@@ -534,31 +534,22 @@ const setupLive = () => {
 const ready = loadData().catch(() => { });
 ready.then(setupLive);
 
-let finishHero;
-const heroDone = new Promise((resolve) => {
-    finishHero = resolve;
-});
+const loaderDone = () => (window.pageLoader ? window.pageLoader.done : Promise.resolve());
 
-if (window.pageLoader) {
-    window.pageLoader.wait(ready);
-    window.pageLoader.wait(heroDone);
-}
+if (window.pageLoader) window.pageLoader.wait(ready);
 
 setupSearch();
 setupFaq();
 setupForm();
 
 const init = async () => {
-    try {
-        await ready;
-        if (reduceMotion) return;
-        const hero = setupHero();
-        setupScroll();
-        hero.start();
-        await new Promise((resolve) => setTimeout(resolve, hero.duration));
-    } finally {
-        finishHero();
-    }
+    await ready;
+    if (reduceMotion) return;
+    // Hide the elements now (still under the loader), animate once it's gone
+    const hero = setupHero();
+    setupScroll();
+    await loaderDone();
+    hero.start();
 };
 
 init();

@@ -143,9 +143,8 @@ const run = () => {
 
 if (!title || reduceMotion) {
     reveal();
-} else if (html.classList.contains('loading')) {
-    window.addEventListener('loader:done', run, { once: true });
-    setTimeout(run, 10000);
+} else if (window.pageLoader) {
+    window.pageLoader.done.then(run);
 } else {
     run();
-}
+}
